@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>Sign Up | Travel Trek</title>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" type="text/css" href="styles.css" />
+  </head>
+  <body>
+    <!DOCTYPE html>
+    <html>
+      <style scoped>
+        /* Basic styling for demonstration purposes */
+        body {
+          font-family: Arial, sans-serif;
+          margin: 0;
+          padding: 0;
+          background-color: #f4f4f4;
+        }
+        .container {
+          max-width: 400px;
+          margin: 50px auto;
+          background-color: #fff;
+          padding: 20px;
+          border-radius: 5px;
+          box-shadow: 0px 0px 10px 0px rgba(0, 0, 0, 0.1);
+        }
+        .text-center {
+          text-align: center;
+        }
+        h2 {
+          text-align: center;
+        }
+        input[type="text"],
+        input[type="email"],
+        input[type="password"],
+        input[type="submit"] {
+          width: 100%;
+          padding: 10px;
+          margin-bottom: 15px;
+          border: 1px solid #ccc;
+          border-radius: 3px;
+          box-sizing: border-box;
+        }
+        input[type="submit"] {
+          background-color: #007bff;
+          color: #fff;
+          cursor: pointer;
+        }
+        input[type="submit"]:hover {
+          background-color: #0056b3;
+        }
+        .cancelbtn {
+          background-color: #ff5861;
+          cursor: pointer;
+          width: 45%;
+          padding: 5px;
+          border-radius: 10px;
+          border-color: #ff5861;
+        }
+        .signupbtn {
+          background-color: #00a96e;
+          cursor: pointer;
+          width: 45%;
+          padding: 5px;
+          border-radius: 10px;
+          border-color: #00a96e;
+        }
+        .clearFix {
+          display: flex;
+          justify-content: space-evenly;
+        }
+        label {
+          text-decoration: solid;
+          padding: 5px;
+        }
+      </style>
+      <body>
+        <form action="/action_page.php" style="border: 1px solid #ccc">
+          <div class="container">
+            <h1>Sign Up</h1>
+            <p>Please fill in this form to create an account.</p>
+            <hr />
+
+            <label for="email">Email</label>
+            <input
+              type="text"
+              placeholder="johndoe@gmail.com"
+              name="email"
+              required
+            />
+
+            <label for="password">Password</label>
+            <input
+              type="password"
+              placeholder="Password"
+              name="password"
+              required
+            />
+
+            <label for="passwordRepeat">Repeat Password</label>
+            <input
+              type="password"
+              placeholder="Repeat Password"
+              name="passwordRepeat"
+              required
+            />
+
+            <label>
+              <input type="checkbox" checked="checked" name="remember" />
+              Remember me
+            </label>
+
+            <p style="font-size: 15px">
+              By creating an account you agree to our
+              <a href="#" style="color: dodgerblue">Terms & Privacy</a>.
+            </p>
+
+            <div class="clearFix">
+              <button type="button" class="cancelbtn">Cancel</button>
+              <button type="submit" class="signupbtn">Sign Up</button>
+            </div>
+          </div>
+        </form>
+      </body>
+    </html>
+  </body>
+</html>
+<script>
+  // Get the modal
+var modal = document.getElementById('id01');
+
+// When the user clicks anywhere outside of the modal, close it
+window.onclick = function(event) {
+if (event.target == modal) {
+  modal.style.display = "none";
+}
+}
+
+</script>

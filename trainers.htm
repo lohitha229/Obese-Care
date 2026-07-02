@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fitness Trainers</title>
+    <style>
+       body {
+            font-family: "Roboto", sans-serif;
+            margin: 0;
+            padding: 0;
+            /* Gradient background */
+            background: linear-gradient(120deg, #d7e8ca, #fdfdfd);
+        }
+
+        header {
+            position: relative;
+            color: #ffffff;
+            /* Text color */
+            padding: 0px 0px;
+            /* Increase padding for more space */
+            text-align: center;
+        }
+
+
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            overflow: hidden;
+            background-color: #214203;
+            position: fixed;
+            top: 0;
+            width: 100%;
+            z-index: 1000;
+            /* Ensure nav is above other elements */
+        }
+
+        nav a {
+            float: left;
+            display: block;
+            color: #fff;
+            text-align: center;
+            padding: 14px 20px;
+            text-decoration: none;
+        }
+        nav a:hover{
+            background-color:#ff6a13;
+        }
+
+        .dropdown {
+            float: left;
+            overflow: hidden;
+        }
+
+        .dropdown .dropbtn {
+            font-size: 16px;
+            border: none;
+            outline: none;
+            color: rgb(255, 255, 255);
+            padding: 14px 16px;
+            background-color: inherit;
+            font-family: inherit;
+            margin: 0;
+        }
+        .dropdown:hover .dropbtn {
+            background-color:#ff6a13;
+        }
+
+        .dropdown-content {
+            cursor: pointer;
+            display: none;
+            position: fixed;
+            background-color: #e4ffd0;
+            min-width: 160px;
+            box-shadow: 0px 8px 16px 0px rgba(0, 0, 0, 0.2);
+            /* z-index: 1; */
+            /* Increase z-index value */
+        }
+
+        .dropdown-content a {
+            float: none;
+            color: black;
+            padding: 12px 16px;
+            text-decoration: none;
+            display: block;
+            text-align: left;
+        }
+
+        .dropdown-content a:hover {
+            background-color: #ff6a13;
+        }
+
+        .dropdown:hover .dropdown-content {
+            display: block;
+        }
+        main {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin: 100px 0 2em; /* Adjust margin to avoid overlap */
+            padding-top: 20px;
+        }
+
+        h1 {
+            margin: 100px 0 20px; /* Adjust margin to avoid overlap */
+            text-align: center;
+        }
+
+        .trainer {
+            background-color: white;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            margin: 1em;
+            padding: 1em;
+            width: 250px;
+            cursor: pointer;
+            transition: transform 0.3s, box-shadow 0.3s;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        }
+
+        .trainer img {
+            max-width: 100%;
+            height: auto;
+            border-radius: 8px;
+        }
+
+        .trainer h2 {
+            margin: 0.5em 0;
+        }
+
+        .trainer p {
+            color: #555;
+            font-size: 0.9em;
+        }
+
+        .trainer:hover {
+            transform: scale(1.05);
+            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
+        }
+
+        .details {
+            display: none;
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background-color: white;
+            padding: 2em;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
+            width: 80%;
+            max-width: 600px;
+            z-index: 1000;
+        }
+
+        .details .close {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            cursor: pointer;
+            font-size: 1.5em;
+            color: #333;
+        }
+
+        .overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+            z-index: 500;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <nav>
+            <div class="item-center">
+                <a href="Obese_Care.png"><img width="50" src="./Obese_Care.png" alt="Website Icon" /></a>
+                <a href="Home_page (1).htm">Home</a>
+                <a href="contact form.html">Contact
+                    Us</a>
+                <a href="about us.html">About Us</a>
+                <div class="dropdown">
+                    <button class="dropbtn">
+                        Overview
+                        <i class="fa fa-caret-down"></i>
+                    </button>
+                    <div class="dropdown-content">
+                        <a href="overview.html">All about Obesity</a>
+                        <a href="Symptoms.html">Symptoms</a>
+                        <a href="Causes.html">Causes</a>
+                        <a href="diagnosis.html">Diagnosis & tests</a>
+                        <a href="management.html">Managment & Treatment</a>
+                        <a href="prevention.html">Prevention</a>
+                    </div>
+                </div>
+                <div class="dropdown">
+                    <button class="dropbtn">
+                        Services
+                        <i class="fa fa-caret-down"></i>
+                    </button>
+                    <div class="dropdown-content">
+                        <a href="Plans.html">Treatment plans</a>
+                        <a href="recipies.htm">Recipes</a>
+                        <a href="Exercises.html">Exercises</a>
+                        <a href="Untitled-2.html">Body Composition</a>
+                        <a href="bmi page.html">BMI calculator</a>
+                        <a href="Testimonials.html">Testimonials</a>
+                        <a href="Medication.html">Medication</a>
+                    </div>
+                </div>
+                <div class="dropdown">
+                    <button class="dropbtn">
+                        More
+                        <i class="fa fa-caret-down"></i>
+                    </button>
+                    <div class="dropdown-content">
+                        <a href="services.html">Personal Plans</a>
+                        <a href="FAQ.html">FAQ</a>
+                        <a href="Untitled-1.html">Our Approach</a>
+                        <a href="terms&privacy.html">Terms&Privacy</a>
+                        </div>
+        </nav>
+    </header>
+    <h1>Meet Our Fitness Trainers</h1>
+    <main>
+        <div class="trainer" onclick="showDetails('trainer1')">
+            <img src="trainer1.jpg" alt="John Doe">
+            <h2>Jenny bergs</h2>
+            <p>Strength Training & Muscle Building</p>
+        </div>
+        <div class="trainer" onclick="showDetails('trainer2')">
+            <img src="trainer2.jpg" alt="Jane Smith">
+            <h2>Thomas Stone</h2>
+            <p>Yoga & Pilates</p>
+        </div>
+        <div class="trainer" onclick="showDetails('trainer3')">
+            <img src="trainer3.jpg" alt="Emily Johnson">
+            <h2>Olivia Smith</h2>
+            <p>Cardio & Endurance</p>
+        </div>
+    </main>
+    <div id="details" class="details">
+        <span class="close" onclick="closeDetails()">&times;</span>
+        <h2 id="trainer-name"></h2>
+        <p id="trainer-info"></p>
+    </div>
+    <div id="overlay" class="overlay" onclick="closeDetails()"></div>
+    <script>
+        const trainers = {
+            trainer1: {
+                name: "Jenny bergs",
+                info: "John specializes in strength training and muscle building. He has over 10 years of experience and holds a degree in Sports Science. John helps clients achieve their fitness goals through personalized workout plans and nutritional guidance. His sessions are designed to build muscle mass, improve strength, and enhance overall fitness levels."
+            },
+            trainer2: {
+                name: "Thomas Stone",
+                info: "Jane is an expert in yoga and pilates. She focuses on flexibility and core strength, and has been a certified instructor for 8 years. Jane's classes are aimed at improving balance, increasing flexibility, and promoting mindfulness through a series of yoga and pilates exercises. Her holistic approach helps clients find inner peace and physical well-being."
+            },
+            trainer3: {
+                name: "Olivia Smith",
+                info: "Emily is a cardio and endurance coach. She helps clients improve their cardiovascular health and stamina through customized running and cycling programs. With a background in marathon training and competitive cycling, Emily offers expert advice and training plans to boost endurance, enhance speed, and achieve personal bests."
+            }
+        };
+
+        function showDetails(trainerId) {
+            const trainer = trainers[trainerId];
+            document.getElementById('trainer-name').innerText = trainer.name;
+            document.getElementById('trainer-info').innerText = trainer.info;
+            document.getElementById('details').style.display = 'block';
+            document.getElementById('overlay').style.display = 'block';
+        }
+
+        function closeDetails() {
+            document.getElementById('details').style.display = 'none';
+            document.getElementById('overlay').style.display = 'none';
+        }
+    </script>
+</body>
+</html>

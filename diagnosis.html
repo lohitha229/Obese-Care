@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>diagnosis</title>
+    <style>
+body {
+            font-family: "Roboto", sans-serif;
+            margin: 0;
+            padding: 0;
+            /* Gradient background */
+            background: linear-gradient(120deg, #d7e8ca, #fdfdfd);
+        }
+
+        header {
+            position: relative;
+            color: #ffffff;
+            /* Text color */
+            padding: 0px 0px;
+            /* Increase padding for more space */
+            text-align: center;
+        }
+
+
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            overflow: hidden;
+            background-color: #214203;
+            position: fixed;
+            top: 0;
+            width: 100%;
+            z-index: 1000;
+            /* Ensure nav is above other elements */
+        }
+
+        nav a {
+            float: left;
+            display: block;
+            color: #fff;
+            text-align: center;
+            padding: 14px 20px;
+            text-decoration: none;
+        }
+        nav a:hover{
+            background-color:#ff6a13;
+        }
+
+        .dropdown {
+            float: left;
+            overflow: hidden;
+        }
+
+        .dropdown .dropbtn {
+            font-size: 16px;
+            border: none;
+            outline: none;
+            color: rgb(255, 255, 255);
+            padding: 14px 16px;
+            background-color: inherit;
+            font-family: inherit;
+            margin: 0;
+        }
+        .dropdown:hover .dropbtn {
+            background-color:#ff6a13;
+        }
+
+        .dropdown-content {
+            cursor: pointer;
+            display: none;
+            position: fixed;
+            background-color: #e4ffd0;
+            min-width: 160px;
+            box-shadow: 0px 8px 16px 0px rgba(0, 0, 0, 0.2);
+            /* z-index: 1; */
+            /* Increase z-index value */
+        }
+
+        .dropdown-content a {
+            float: none;
+            color: black;
+            padding: 12px 16px;
+            text-decoration: none;
+            display: block;
+            text-align: left;
+        }
+
+        .dropdown-content a:hover {
+            background-color: #ff6a13;
+        }
+
+        .dropdown:hover .dropdown-content {
+            display: block;
+        }
+
+
+.content {
+    padding: 20px;
+    margin-top: 120px; /* Increase the margin-top value to create more space between the navigation bar and content */
+}
+
+.content p,
+.content b,
+.content ul,
+.content ul li {
+    font-size: 16px; /* Set the font size */
+    line-height: 1.6; /* Set the line height */
+}
+
+.content p {
+    text-align: justify; /* Align paragraphs */
+}
+
+.content b {
+    font-weight: bold; /* Apply bold font weight to <b> elements */
+}
+
+.content ul {
+    list-style-type: disc; /* Use disc bullets for unordered lists */
+    padding-left: 20px; /* Add left padding to the lists */
+}
+
+.content ul li {
+    margin-bottom: 10px; /* Add bottom margin to list items */
+    font-size: 16px; /* Set the font size */
+}
+
+footer {
+    background-color: #214203;
+    color: #fff;
+    text-align: center;
+    padding: 10px 0;
+    width: 100%;
+    position: absolute;
+    bottom: 0;
+}
+
+    </style>
+</head>
+<body>
+    <header>
+        <nav>
+            <div class="item-center">
+                <a href="Obese_Care.png"><img width="50" src="./Obese_Care.png" alt="Website Icon" /></a>
+                <a href="Home_page (1).htm">Home</a>
+                <a href="contact form.html">Contact
+                    Us</a>
+                <a href="about us.html">About Us</a>
+                <div class="dropdown">
+                    <button class="dropbtn">
+                        Overview
+                        <i class="fa fa-caret-down"></i>
+                    </button>
+                    <div class="dropdown-content">
+                        <a href="overview.html">All about Obesity</a>
+                        <a href="Symptoms.html">Symptoms</a>
+                        <a href="Causes.html">Causes</a>
+                        <a href="diagnosis.html">Diagnosis & tests</a>
+                        <a href="management.html">Managment & Treatment</a>
+                        <a href="prevention.html">Prevention</a>
+                    </div>
+                </div>
+                <div class="dropdown">
+                    <button class="dropbtn">
+                        Services
+                        <i class="fa fa-caret-down"></i>
+                    </button>
+                    <div class="dropdown-content">
+                        <a href="Plans.html">Treatment plans</a>
+                        <a href="recipies.htm">Recipes</a>
+                        <a href="Exercises.html">Exercises</a>
+                        <a href="Untitled-2.html">Body Composition</a>
+                        <a href="bmi page.html">BMI calculator</a>
+                        <a href="Testimonials.html">Testimonials</a>
+                        <a href="Medication.html">Medication</a>
+                    </div>
+                </div>
+                <div class="dropdown">
+                    <button class="dropbtn">
+                        More
+                        <i class="fa fa-caret-down"></i>
+                    </button>
+                    <div class="dropdown-content">
+                        <a href="services.html">Personal Plans</a>
+                        <a href="FAQ.html">FAQ</a>
+                        <a href="Untitled-1.html">Our Approach</a>
+                        <a href="terms&privacy.html">Terms&Privacy</a>
+                        </div>
+        </nav>
+    </header>
+    <section class="content">
+        <div>
+            <b>How is obesity diagnosed?</b><br>
+            <p>Your healthcare provider will assess your weight, height, and waist circumference during your appointment.<br><br>
+            
+            Furthermore, when you visit your healthcare provider for evaluation, they will inquire about your comprehensive health history. This will include questions about your medical background, medications, and fluctuations in weight. They'll also inquire about your current dietary habits, sleep patterns, exercise routines, stressors, and any previous attempts at weight loss. Additionally, they may inquire about the health history of your biological family.<br><br>
+            
+            In addition to a physical examination, which includes checking your heart rate, blood pressure, and listening to your heart and lungs, your healthcare provider may conduct blood tests to measure your blood glucose and cholesterol levels and screen for hormonal imbalances. They will utilize this comprehensive evaluation to diagnose obesity and identify any associated conditions you may have.</p>    
+        </div>
+    </section>
+    <footer>
+        <p>&copy; 2024 Weight Management</p>
+    </footer>
+</body>
+</html>

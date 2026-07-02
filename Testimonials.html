@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Weight Loss Recipes</title>
+    <style>
+        /* CSS styles for improved layout */
+        body {
+            font-family: "Roboto", sans-serif;
+            margin: 0;
+            padding: 0;
+            /* Gradient background */
+            background: linear-gradient(120deg, #d7e8ca, #fdfdfd);
+        }
+
+        header {
+            position: relative;
+            color: #ffffff;
+            /* Text color */
+            padding: 0px 0px;
+            /* Increase padding for more space */
+            text-align: center;
+        }
+
+
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            overflow: hidden;
+            background-color: #214203;
+            position: fixed;
+            top: 0;
+            width: 100%;
+            z-index: 1000;
+            /* Ensure nav is above other elements */
+        }
+
+        nav a {
+            float: left;
+            display: block;
+            color: #fff;
+            text-align: center;
+            padding: 14px 20px;
+            text-decoration: none;
+        }
+        nav a:hover{
+            background-color:#ff6a13;
+        }
+
+        .dropdown {
+            float: left;
+            overflow: hidden;
+        }
+
+        .dropdown .dropbtn {
+            font-size: 16px;
+            border: none;
+            outline: none;
+            color: rgb(255, 255, 255);
+            padding: 14px 16px;
+            background-color: inherit;
+            font-family: inherit;
+            margin: 0;
+        }
+        .dropdown:hover .dropbtn {
+            background-color:#ff6a13;
+        }
+
+        .dropdown-content {
+            cursor: pointer;
+            display: none;
+            position: fixed;
+            background-color: #e4ffd0;
+            min-width: 160px;
+            box-shadow: 0px 8px 16px 0px rgba(0, 0, 0, 0.2);
+            /* z-index: 1; */
+            /* Increase z-index value */
+        }
+
+        .dropdown-content a {
+            float: none;
+            color: black;
+            padding: 12px 16px;
+            text-decoration: none;
+            display: block;
+            text-align: left;
+        }
+
+        .dropdown-content a:hover {
+            background-color: #ff6a13;
+        }
+
+        .dropdown:hover .dropdown-content {
+            display: block;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px; /* Adjusted left padding */
+        }
+
+        .testimonials {
+            padding: 50px 0;
+            text-align: center;
+            overflow: hidden;
+        }
+
+        .testimonial {
+            display: flex;
+            align-items: center;
+            width: 100%; 
+            margin-bottom: 20px; 
+            padding: 20px;
+            background-color: #fff;
+            border: 1px solid transparent; /* Transparent border */
+            border-radius: 10px; 
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1); 
+        }
+
+        .testimonial img {
+            width: 175px; /* Increase the width of the image */
+            height: auto; /* Maintain aspect ratio */
+            margin-right: 20px; /* Add spacing between image and text */
+            border-radius: 50%; /* Make image round */
+        }
+
+        .testimonial p {
+            font-size: 18px;
+            line-height: 1.6;
+            flex: 1; /* Expand to fill remaining space */
+        }
+
+        .testimonial cite {
+            font-style: normal; /* Remove italic style for citation */
+            font-weight: bold; /* Make citation bold */
+            margin-top: 10px; /* Add space between review and name */
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>Testimonials</h1>
+        <nav>
+            <div class="item-center">
+                <a href="Obese_Care.png"><img width="50" src="./Obese_Care.png" alt="Website Icon" /></a>
+                <a href="Home_page (1).htm">Home</a>
+                <a href="contact form.html">Contact
+                    Us</a>
+                <a href="about us.htmlSS">About Us</a>
+                <div class="dropdown">
+                    <button class="dropbtn">
+                        Overview
+                        <i class="fa fa-caret-down"></i>
+                    </button>
+                    <div class="dropdown-content">
+                        <a href="overview.html">All about Obesity</a>
+                        <a href="Symptoms.html">Symptoms</a>
+                        <a href="Causes.html">Causes</a>
+                        <a href="diagnosis.html">Diagnosis & tests</a>
+                        <a href="management.html">Managment & Treatment</a>
+                        <a href="prevention.html">Prevention</a>
+                    </div>
+                </div>
+                <div class="dropdown">
+                    <button class="dropbtn">
+                        Services
+                        <i class="fa fa-caret-down"></i>
+                    </button>
+                    <div class="dropdown-content">
+                        <a href="Plans.html">Treatment plans</a>
+                        <a href="recipies.htm">Recipes</a>
+                        <a href="Exercises.html">Exercises</a>
+                        <a href="Untitled-2.html">Body Composition</a>
+                        <a href="bmi page.html">BMI calculator</a>
+                        <a href="Testimonials.html">Testimonials</a>
+                        <a href="Medication.html">Medication</a>
+                    </div>
+                </div>
+                <div class="dropdown">
+                    <button class="dropbtn">
+                        More
+                        <i class="fa fa-caret-down"></i>
+                    </button>
+                    <div class="dropdown-content">
+                        <a href="services.html">Personal Plans</a>
+                        <a href="FAQ.html">FAQ</a>
+                        <a href="Untitled-1.html">Our Approach</a>
+                        <a href="terms&privacy.html">Terms&Privacy</a>
+                        </div>
+        </nav>
+    </header>
+    <section class="testimonials">
+        <div class="container">
+            <div class="testimonial">
+                <img src="R1.png" alt="John Doe">
+                <div>
+                    <p>"Thanks to ObeseCare, I've lost over 50 pounds and feel better than ever. The personalized support and guidance from their team have been life-changing."</p>
+                    <cite>Damon Salvatore</cite>
+                </div>
+            </div>
+            <div class="testimonial">
+                <img src="R2.png" alt="Jane Smith">
+                <div>
+                    <p>"I've struggled with my weight for years, but with the help of ObeseCare, I've finally found a sustainable approach to healthy living. I can't thank them enough!"</p>
+                    <cite>Elena Gilberts</cite>
+                </div>
+            </div>
+            <div class="testimonial">
+                <img src="R3.png" alt="Emily Johnson">
+                <div>
+                    <p>"ObeseCare has transformed my life! Their program is not just about losing weight but about improving overall health and well-being. I highly recommend them."</p>
+                    <cite>Jordan Cakebread</cite>
+                </div>
+            </div>
+            <div class="testimonial">
+                <img src="R5.png" alt="Michael Brown">
+                <div>
+                    <p>"I've tried numerous diets before, but none were as effective as the one provided by ObeseCare. I'm now more energetic and confident thanks to their guidance."</p>
+                    <cite>Klaus Mikaelson</cite>
+                </div>
+            </div>
+            <div class="testimonial">
+                <img src="R4.png" alt="Sarah Williams">
+                <div>
+                    <p>"The team at ObeseCare goes above and beyond to ensure success. Their continuous support and motivation have helped me achieve my weight loss goals faster than I ever thought possible."</p>
+                    <cite>Bonnie Bennet</cite>
+                </div>
+            </div>
+            <div class="testimonial">
+                <img src="R6.png" alt="David Lee">
+                <div>
+                    <p>"I never thought I could enjoy the process of losing weight until I joined ObeseCare. Their approach is holistic and sustainable, making it easy to stick to healthy habits."</p>
+                    <cite>Alfred Gillies</cite>
+                </div>
+            </div>
+            <div class="testimonial">
+                <img src="R7.png" alt="Amy Taylor">
+                <div>
+                    <p>"I'm amazed by the results I've achieved with ObeseCare. Their personalized plan took into account my individual needs and preferences, leading to long-lasting changes."</p>
+                    <cite>Hayley Wolf</cite>
+                </div>
+            </div>
+        </div>
+    </section>
+</body>
+</html>

@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chatbot Example</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f5f5f5;
+            margin: 0;
+            padding: 0;
+        }
+
+        #chat-container {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            width: 300px;
+            background-color: #fff;
+            border-radius: 10px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+            display: none;
+        }
+
+        #chat-header {
+            background-color: #0066cc;
+            color: #fff;
+            padding: 10px;
+            border-top-left-radius: 10px;
+            border-top-right-radius: 10px;
+            cursor: pointer;
+        }
+
+        #chat-body {
+            padding: 10px;
+            height: 200px;
+            overflow-y: auto;
+        }
+
+        #chat-input {
+            width: calc(100% - 20px);
+            margin: 10px;
+            padding: 5px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+        }
+
+        #chat-submit {
+            margin: 10px;
+            padding: 5px 10px;
+            background-color: #0066cc;
+            color: #fff;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        .chat-message {
+            margin-bottom: 10px;
+            padding: 5px;
+            background-color: #f2f2f2;
+            border-radius: 5px;
+        }
+
+        .user-message {
+            background-color: #0066cc;
+            color: #fff;
+            align-self: flex-end;
+        }
+
+        #chatbot-btn {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            padding: 10px;
+            background-color: #0066cc;
+            color: #fff;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+    <button id="chatbot-btn" onclick="toggleChat()">Chatbot</button>
+    
+    <div id="chat-container">
+        <div id="chat-header" onclick="toggleChat()">Chatbot</div>
+        <div id="chat-body"></div>
+        <input type="text" id="chat-input" placeholder="Type your message..." style="display: none;">
+        <button id="chat-submit" style="display: none;" onclick="sendMessage()">Send</button>
+    </div>
+
+    <script>
+        var firstMessageSent = false;
+
+        function toggleChat() {
+    var chatContainer = document.getElementById("chat-container");
+    var chatInput = document.getElementById("chat-input");
+    var chatSubmit = document.getElementById("chat-submit");
+    if (chatContainer.style.display === "none") {
+        chatContainer.style.display = "block";
+        chatInput.style.display = "block";
+        chatSubmit.style.display = "block";
+        if (!firstMessageSent) {
+            displayMessage("This is a sample response from the chatbot", "");
+            firstMessageSent = true;
+        } else {
+            displayOptions();
+        }
+    } else {
+        chatContainer.style.display = "none";
+        chatInput.style.display = "none";
+        chatSubmit.style.display = "none";
+    }
+}
+
+
+        function sendMessage() {
+    var message = document.getElementById("chat-input").value;
+    if (message.trim() !== "") {
+        displayMessage(message, "user-message");
+        // Call your chatbot API here and handle the response
+        // For simplicity, let's assume the chatbot responds with a simple text message
+        setTimeout(function() {
+            displayMessage("How can I help you?", "");
+            displayOptions();
+        }, 500);
+        document.getElementById("chat-input").value = "";
+    }
+}
+
+
+
+        function displayMessage(message, className) {
+            var chatBody = document.getElementById("chat-body");
+            var messageElement = document.createElement("div");
+            messageElement.textContent = message;
+            messageElement.classList.add("chat-message");
+            if (className !== "") {
+                messageElement.classList.add(className);
+            }
+            chatBody.appendChild(messageElement);
+            chatBody.scrollTop = chatBody.scrollHeight;
+        }
+
+        function displayOptions() {
+            var options = ["Option 1", "Option 2", "Option 3"];
+            options.forEach(function(option) {
+                displayMessage(option, "");
+            });
+        }
+    </script>
+</body>
+</html>

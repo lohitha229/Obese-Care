@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Weight Loss Recipes</title>
+    <style>
+        /* CSS styles for improved layout */
+        body {
+            font-family: "Roboto", sans-serif;
+            margin: 0;
+            padding: 0;
+            /* Gradient background */
+            background: linear-gradient(120deg, #d7e8ca, #fdfdfd);
+        }
+
+        header {
+            position: relative;
+            color: #ffffff;
+            /* Text color */
+            padding: 0px 0px;
+            /* Increase padding for more space */
+            text-align: center;
+        }
+
+
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            overflow: hidden;
+            background-color: #214203;
+            position: fixed;
+            top: 0;
+            width: 100%;
+            z-index: 1000;
+            /* Ensure nav is above other elements */
+        }
+
+        nav a {
+            float: left;
+            display: block;
+            color: #fff;
+            text-align: center;
+            padding: 14px 20px;
+            text-decoration: none;
+        }
+        nav a:hover{
+            background-color:#ff6a13;
+        }
+
+        .dropdown {
+            float: left;
+            overflow: hidden;
+        }
+
+        .dropdown .dropbtn {
+            font-size: 16px;
+            border: none;
+            outline: none;
+            color: rgb(255, 255, 255);
+            padding: 14px 16px;
+            background-color: inherit;
+            font-family: inherit;
+            margin: 0;
+        }
+        .dropdown:hover .dropbtn {
+            background-color:#ff6a13;
+        }
+
+        .dropdown-content {
+            cursor: pointer;
+            display: none;
+            position: fixed;
+            background-color: #e4ffd0;
+            min-width: 160px;
+            box-shadow: 0px 8px 16px 0px rgba(0, 0, 0, 0.2);
+            /* z-index: 1; */
+            /* Increase z-index value */
+        }
+
+        .dropdown-content a {
+            float: none;
+            color: black;
+            padding: 12px 16px;
+            text-decoration: none;
+            display: block;
+            text-align: left;
+        }
+
+        .dropdown-content a:hover {
+            background-color: #ff6a13;
+        }
+
+        .dropdown:hover .dropdown-content {
+            display: block;
+        }
+
+        .container {
+    max-width: 800px;
+    margin: 100px auto 20px; /* Adjusted margin */
+    padding: 20px;
+    background-color: #d2fab5;
+    border-radius: 10px;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+}
+
+        h1, h2 {
+            color: #333;
+        }
+
+        h2 {
+            margin-top: 20px;
+        }
+
+        .faq-item {
+            margin-bottom: 20px;
+        }
+
+        .question {
+            font-weight: bold;
+            color: #122905;
+            cursor: pointer;
+        }
+
+        .answer {
+            margin-top: 5px;
+            color: #666;
+            display: none;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <header>
+            <h1>FAQ</h1>
+            <nav>
+                <div class="item-center">
+                    <a href="Obese_Care.png"><img width="50" src="./Obese_Care.png" alt="Website Icon" /></a>
+                    <a href="Home_page (1).htm">Home</a>
+                    <a href="contact form.html">Contact
+                        Us</a>
+                    <a href="about us.html">About Us</a>
+                    <div class="dropdown">
+                        <button class="dropbtn">
+                            Overview
+                            <i class="fa fa-caret-down"></i>
+                        </button>
+                        <div class="dropdown-content">
+                            <a href="overview.html">All about Obesity</a>
+                            <a href="Symptoms.html">Symptoms</a>
+                            <a href="Causes.html">Causes</a>
+                            <a href="diagnosis.html">Diagnosis & tests</a>
+                            <a href="management.html">Managment & Treatment</a>
+                            <a href="prevention.html">Prevention</a>
+                        </div>
+                    </div>
+                    <div class="dropdown">
+                        <button class="dropbtn">
+                            Services
+                            <i class="fa fa-caret-down"></i>
+                        </button>
+                        <div class="dropdown-content">
+                            <a href="Plans.html">Treatment plans</a>
+                            <a href="recipies.htm">Recipes</a>
+                            <a href="Exercises.html">Exercises</a>
+                            <a href="Untitled-2.html">Body Composition</a>
+                            <a href="bmi page.html">BMI calculator</a>
+                            <a href="Testimonials.html">Testimonials</a>
+                            <a href="Medication.html">Medication</a>
+                        </div>
+                    </div>
+                    <div class="dropdown">
+                        <button class="dropbtn">
+                            More
+                            <i class="fa fa-caret-down"></i>
+                        </button>
+                        <div class="dropdown-content">
+                            <a href="services.html">Personal Plans</a>
+                            <a href="FAQ.html">FAQ</a>
+                            <a href="Untitled-1.html">Our Approach</a>
+                            <a href="terms&privacy.html">Terms&Privacy</a>
+                            </div>
+                    </div>
+                </div>
+                
+            </nav>
+        </header>
+
+    <div class="container">
+        <h1>Frequently Asked Questions</h1>
+
+        <div class="faq-item">
+            <div class="question" onclick="toggleAnswer(this)">1. What services do you offer?</div>
+            <div class="answer">We offer a range of services including dietary counseling, exercise programs, weight management support, and medical consultations.</div>
+        </div>
+
+        <div class="faq-item">
+            <div class="question" onclick="toggleAnswer(this)">2. Do you accept insurance?</div>
+            <div class="answer">Yes, we accept most major insurance plans. Please contact us for specific details regarding your insurance coverage.</div>
+        </div>
+
+        <div class="faq-item">
+            <div class="question" onclick="toggleAnswer(this)">3. How can I make an appointment?</div>
+            <div class="answer">You can make an appointment by calling our office during business hours or by using our online appointment booking system.</div>
+        </div>
+
+        <div class="faq-item">
+            <div class="question" onclick="toggleAnswer(this)">4. Are your programs suitable for children?</div>
+            <div class="answer">Our programs are tailored for adults, but we offer specialized services for children and adolescents with obesity. Please contact us for more information.</div>
+        </div>
+
+        <div class="faq-item">
+            <div class="question" onclick="toggleAnswer(this)">5. What types of dietary plans do you offer?</div>
+            <div class="answer">We offer personalized dietary plans based on individual needs and preferences. Our dietitians will work with you to create a plan that fits your lifestyle and health goals.</div>
+        </div>
+
+        <div class="faq-item">
+            <div class="question" onclick="toggleAnswer(this)">6. Can I continue my regular exercise routine while participating in your program?</div>
+            <div class="answer">Yes, you are encouraged to continue your regular exercise routine. Our programs can be customized to complement your existing exercise regimen and help you achieve optimal results.</div>
+        </div>
+    </div>
+
+    <script>
+        function toggleAnswer(question) {
+            var answer = question.nextElementSibling;
+            answer.style.display = answer.style.display === "block" ? "none" : "block";
+        }
+    </script>
+</body>
+</html>

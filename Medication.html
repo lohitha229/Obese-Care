@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Weight Loss Recipes</title>
+    <style>
+        /* CSS styles for improved layout */
+        body {
+            font-family: "Roboto", sans-serif;
+            margin: 0;
+            padding: 0;
+            /* Gradient background */
+            background: linear-gradient(120deg, #d7e8ca, #fdfdfd);
+        }
+
+        header {
+            position: relative;
+            color: #ffffff;
+            /* Text color */
+            padding: 0px 0px;
+            /* Increase padding for more space */
+            text-align: center;
+        }
+
+
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            overflow: hidden;
+            background-color: #214203;
+            position: fixed;
+            top: 0;
+            width: 100%;
+            z-index: 1000;
+            /* Ensure nav is above other elements */
+        }
+
+        nav a {
+            float: left;
+            display: block;
+            color: #fff;
+            text-align: center;
+            padding: 14px 20px;
+            text-decoration: none;
+        }
+        nav a:hover{
+            background-color:#ff6a13;
+        }
+
+        .dropdown {
+            float: left;
+            overflow: hidden;
+        }
+
+        .dropdown .dropbtn {
+            font-size: 16px;
+            border: none;
+            outline: none;
+            color: rgb(255, 255, 255);
+            padding: 14px 16px;
+            background-color: inherit;
+            font-family: inherit;
+            margin: 0;
+        }
+        .dropdown:hover .dropbtn {
+            background-color:#ff6a13;
+        }
+
+        .dropdown-content {
+            cursor: pointer;
+            display: none;
+            position: fixed;
+            background-color: #e4ffd0;
+            min-width: 160px;
+            box-shadow: 0px 8px 16px 0px rgba(0, 0, 0, 0.2);
+            /* z-index: 1; */
+            /* Increase z-index value */
+        }
+
+        .dropdown-content a {
+            float: none;
+            color: black;
+            padding: 12px 16px;
+            text-decoration: none;
+            display: block;
+            text-align: left;
+        }
+
+        .dropdown-content a:hover {
+            background-color: #ff6a13;
+        }
+
+        .dropdown:hover .dropdown-content {
+            display: block;
+        }
+        .content {
+            padding: 20px;
+            margin-top: 20px; /* Add margin-top to create space between header and content */
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px; /* Add some space between the table and other content */
+            border: 1px solid black; /* Add border for the table */
+        }
+        th, td {
+            padding: 8px;
+            text-align: justify; /* Justify content in table cells */
+            border-bottom: 1px solid black; /* Add bottom border */
+            border-right: 1px solid black; /* Add right border */
+        }
+        th {
+            background-color:rgb(77, 85, 132); /* Change background color of table headers */
+            text-align: left; /* Align header text to the left */
+            color: white;
+            font-size: larger; /* Increase font size */
+        }
+        td:last-child {
+            border-right: none; /* Remove right border for last column */
+        }
+        .image-container {
+            display: flex;
+            flex-wrap: wrap; /* Allow images to wrap to the next line */
+            justify-content: center;
+            margin-top: 20px;
+        }
+        .image-container img {
+            width: 300px; /* Make images bigger */
+            height: 250px;
+            border-radius: 50%; /* Make images circular */
+            cursor: pointer;
+            margin: 20px; /* Add some space around each image */
+        }
+        .popup {
+            display: none;
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background-color: white;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.3);
+        }
+        .popup h2 {
+            margin-top: 0;
+        }
+        .buy-button {
+            display: block;
+            margin-top: 20px;
+            text-align: center;
+        }
+        .buy-button button {
+            background-color: yellow;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+        }
+        .buy-button button:hover {
+            background-color: rgb(255, 215, 0); /* Darker shade of yellow on hover */
+        }
+        p ,h2{
+            color: black;
+            text-align: justify;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>Testimonals</h1>
+        <nav>
+            <div class="item-center">
+                <a href="Obese_Care.png"><img width="50" src="./Obese_Care.png" alt="Website Icon" /></a>
+                <a href="Home_page (1).htm">Home</a>
+                <a href="contact form.html">Contact
+                    Us</a>
+                <a href="about us.html">About Us</a>
+                <div class="dropdown">
+                    <button class="dropbtn">
+                        Overview
+                        <i class="fa fa-caret-down"></i>
+                    </button>
+                    <div class="dropdown-content">
+                        <a href="overview.html">All about Obesity</a>
+                        <a href="Symptoms.html">Symptoms</a>
+                        <a href="Causes.html">Causes</a>
+                        <a href="diagnosis.html">Diagnosis & tests</a>
+                        <a href="management.html">Managment & Treatment</a>
+                        <a href="prevention.html">Prevention</a>
+                    </div>
+                </div>
+                <div class="dropdown">
+                    <button class="dropbtn">
+                        Services
+                        <i class="fa fa-caret-down"></i>
+                    </button>
+                    <div class="dropdown-content">
+                        <a href="Plans.html">Treatment plans</a>
+                        <a href="recipies.htm">Recipes</a>
+                        <a href="Exercises.html">Exercises</a>
+                        <a href="Untitled-2.html">Body Composition</a>
+                        <a href="bmi page.html">BMI calculator</a>
+                        <a href="Testimonials.html">Testimonials</a>
+                        <a href="Medication.html">Medication</a>
+                    </div>
+                </div>
+                <div class="dropdown">
+                    <button class="dropbtn">
+                        More
+                        <i class="fa fa-caret-down"></i>
+                    </button>
+                    <div class="dropdown-content">
+                        <a href="services.html">Personal Plans</a>
+                        <a href="FAQ.html">FAQ</a>
+                        <a href="Untitled-1.html">Our Approach</a>
+                        <a href="terms&privacy.html">Terms&Privacy</a>
+                        </div>
+        </nav>
+    <section class="content">
+        <div class="image-container">
+            <img src="orlistat.png" alt="Image 1">
+            <img src="Phentermine.png" alt="Image 2">
+            <img src="Saxenda.png" alt="Image 3">
+        </div>
+        <div class="image-container">
+            <img src="contrave.png" alt="Image 4">
+            <img src="belviq.png" alt="Image 5">
+        </div>
+    </section>
+    <div class="popup" id="info-display">
+        <!-- Popup content will be dynamically added here -->
+    </div>
+    <script>
+        const imageContainers = document.querySelectorAll('.image-container img');
+        const infoDisplay = document.getElementById('info-display');
+        let isOpen = false;
+
+        imageContainers.forEach(image => {
+            image.addEventListener('click', () => {
+                if (isOpen && infoDisplay.dataset.image === image.alt) {
+                    infoDisplay.style.display = 'none';
+                    isOpen = false;
+                } else {
+                    infoDisplay.innerHTML = getInfo(image.alt);
+                    infoDisplay.dataset.image = image.alt;
+                    infoDisplay.style.display = 'block';
+                    isOpen = true;
+                }
+            });
+        });
+
+        function getInfo(imageAlt) {
+            switch (imageAlt) {
+                case 'Image 1':
+                    return `<h2>Orlistat</h2>
+                            <p>Orlistat is approved for long-term use in adults and adolescents aged 12 years and older who are obese, or overweight with at least one weight-related condition. Orlistat works by inhibiting pancreatic lipase, an enzyme that breaks down triglycerides in the intestine. This leads to decreased absorption of dietary fat, resulting in weight loss.</p>
+                            <p>Common side effects include gastrointestinal issues such as oily spotting, flatulence with discharge, fecal urgency, and fatty or oily stools. Orlistat may reduce the absorption of fat-soluble vitamins and other nutrients, so a multivitamin supplement containing fat-soluble vitamins should be taken at least 2 hours before or after taking orlistat.</p>
+                            <div class="buy-button"><a href="https://www.amazon.in/Stat-120-Strip-10-Capsules/dp/B09TKSH25R/ref=sr_1_1?brandId=berry&dib=eyJ2IjoiMSJ9.72OcCpHV-v6aRx8MyRGMzHlwWwa_wNhLRQ3Q6kh6ve5K33oJVnFn_3NdZSkqqlYFIKE2nWUIsT-Bm1a0Lv2koQFejKanL2MpqA7oyw-QF8HDD0-ODy3vJW27dr9GWtgOSTCu2Rzl2fVeC60o45yoR8N63ZeMPiN49Elu_HUGRICJyrgBN5M955seEJWvB4NBdo-UYy2WXEjKE-xLIsLkhYnVZWxVl9728P9CeHmG6-4wFgnU1pLNgqgNlrAc-Mx1CUVQp-BCfyhAGtyKmnl5-lYjbnUM7DFsQE4Gze6a7Jk.BxnFjtyDl3ZsCgoYi7EHb4XUrhBKqNTaxalG2nnjoco&dib_tag=se&keywords=orlistat+120mg+capsules&qid=1715518716&sr=8-1"><button>Buy Now</button></a></div>`;
+                case 'Image 2':
+                    return `<h2>Phentermine</h2>
+                            <p>Phentermine is approved for short-term use (a few weeks) in adults and adolescents aged 17 years and older who are obese, or overweight and have weight-related medical problems. Phentermine works as a stimulant that suppresses appetite by affecting the central nervous system. It increases the release of neurotransmitters such as norepinephrine, dopamine, and serotonin.</p>
+                            <p>Common side effects include increased heart rate, high blood pressure, insomnia, dry mouth, dizziness, and irritability. Phentermine should not be used in individuals with heart disease, uncontrolled high blood pressure, hyperthyroidism, glaucoma, or a history of drug abuse. It may also cause dependence or withdrawal symptoms if used for a long time.</p>
+                            <div class="buy-button"><a href="https://www.amazon.in/Phentermine-Effective-Rapidly-Weight-Healthy/dp/1072830582"><button>Buy Now</button></a></div>`;
+                case 'Image 3':
+                    return `<h2>Saxenda</h2>
+                            <p>Saxenda is approved for chronic weight management in adults with a BMI of 30 or higher (obese) or a BMI of 27 or higher (overweight) with at least one weight-related condition. Liraglutide is a glucagon-like peptide-1 (GLP-1) receptor agonist that regulates appetite and food intake by acting on the brain's appetite centers.</p>
+                            <p>Common side effects include nausea, vomiting, diarrhea, constipation, abdominal pain, headache, and decreased appetite. Saxenda may increase the risk of thyroid C-cell tumors and should not be used in individuals with a personal or family history of medullary thyroid carcinoma (MTC) or multiple endocrine neoplasia syndrome type 2 (MEN 2).</p>
+                            <div class="buy-button"><a href="https://pharmacy.amazon.com/Saxenda-Brand-Liraglutide-Pen-Injector/dp/B084BVLWVJ?"><button>Buy Now</button></a></div>`;
+                case 'Image 4':
+                    return `<h2>Contrave</h2>
+                            <p>Contrave is approved for chronic weight management in adults with a BMI of 30 or higher (obese) or a BMI of 27 or higher (overweight) with at least one weight-related condition. Bupropion is an antidepressant that reduces appetite and cravings, while naltrexone is an opioid antagonist that modulates the reward pathways in the brain.</p>
+                            <p>Common side effects include nausea, constipation, headache, vomiting, dizziness, insomnia, dry mouth, and diarrhea. Contrave may increase the risk of suicidal thoughts and behaviors, especially in children, adolescents, and young adults.</p>
+                            <div class="buy-button"><a href="https://www.indiamart.com/proddetail/bupropion-and-naltrexone-contrave-2850915962912.html"><button>Buy Now</button></a></div>`;
+                case 'Image 5':
+                    return `<h2>Belviq</h2>
+                            <p>Belviq is approved for chronic weight management in adults with a BMI of 30 or higher (obese) or a BMI of 27 or higher (overweight) with at least one weight-related condition. Lorcaserin is a serotonin 2C receptor agonist that suppresses appetite and promotes feelings of fullness by acting on the serotonin receptors in the brain.</p>
+                            <p>Common side effects include headache, dizziness, fatigue, nausea, dry mouth, and constipation. Belviq may increase the risk of serotonin syndrome when used with other serotonergic drugs, and it should be discontinued if signs or symptoms of serotonin syndrome occur.</p>
+                            <div class="buy-button"><a href="https://www.indiamart.com/proddetail/belviq-lorcaserin-tablet-21635632991.html"><button>Buy Now</button></a></div>`;
+                default:
+                    return '';
+            }
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Home Page</title>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap">
+    <style>
+        body {
+            font-family: "Roboto", sans-serif;
+            margin: 0;
+            padding: 0;
+            /* Gradient background */
+            background: linear-gradient(120deg, #d7e8ca, #fdfdfd);
+        }
+
+        header {
+            position: relative;
+            color: #ffffff;
+            /* Text color */
+            padding: 0px 0px;
+            /* Increase padding for more space */
+            text-align: center;
+        }
+
+        header .slideshow {
+            max-width: 100%;
+            /* Adjust the maximum width as needed */
+            height: 900px;
+            /* Set the height of the slideshow */
+            margin: 0 auto;
+            /* Center the slideshow horizontally */
+            overflow: hidden;
+            position: relative;
+        }
+
+        header .slideshow img {
+            width: 100%;
+            height: auto;
+            display: none;
+        }
+
+        header .slideshow img.active {
+            display: block;
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            overflow: hidden;
+            background-color: #214203;
+            position: fixed;
+            top: 0;
+            width: 100%;
+            z-index: 1000;
+            /* Ensure nav is above other elements */
+        }
+
+        nav a {
+            float: left;
+            display: block;
+            color: #fff;
+            text-align: center;
+            padding: 14px 20px;
+            text-decoration: none;
+        }
+
+        nav a:hover {
+            background-color: #ff6a13;
+        }
+
+        .dropdown {
+            float: left;
+            overflow: hidden;
+        }
+
+        .dropdown .dropbtn {
+            font-size: 16px;
+            border: none;
+            outline: none;
+            color: rgb(255, 255, 255);
+            padding: 14px 16px;
+            background-color: inherit;
+            font-family: inherit;
+            margin: 0;
+        }
+
+        .dropdown:hover .dropbtn {
+            background-color: #ff6a13;
+        }
+
+        .dropdown-content {
+            cursor: pointer;
+            display: none;
+            position: fixed;
+            background-color: #e4ffd0;
+            min-width: 160px;
+            box-shadow: 0px 8px 16px 0px rgba(0, 0, 0, 0.2);
+            /* z-index: 1; */
+            /* Increase z-index value */
+        }
+
+        .dropdown-content a {
+            float: none;
+            color: black;
+            padding: 12px 16px;
+            text-decoration: none;
+            display: block;
+            text-align: left;
+        }
+
+        .dropdown-content a:hover {
+            background-color: #ff6a13;
+        }
+
+        .dropdown:hover .dropdown-content {
+            display: block;
+        }
+
+        footer {
+            background-color: #214203;
+            color: #fff;
+            text-align: center;
+            padding: 10px 0;
+            position: fixed;
+            width: 100%;
+            bottom: 0;
+        }
+
+        /* Contact Form Styles */
+        /* Contact Form Styles */
+        .contact-form {
+            background-color: #f4f4f4;
+            padding: 50px;
+            border-radius: 10px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+            max-width: 600px;
+            width: 100%;
+            margin: 0 auto;
+            /* Center the form horizontally */
+        }
+
+        .contact-form h2 {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            font-weight: bold;
+            margin-bottom: 5px;
+        }
+
+        .form-group input[type="text"],
+        .form-group input[type="email"],
+        .form-group textarea {
+            width: 100%;
+            padding: 10px;
+            font-size: 16px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+        }
+
+        .form-group textarea {
+            resize: vertical;
+        }
+
+        .error {
+            color: #ff0000;
+            font-size: 14px;
+            margin-top: 5px;
+        }
+
+        button[type="submit"] {
+            background-color: #537a31;
+            color: #fff;
+            border: none;
+            padding: 10px 20px;
+            font-size: 18px;
+            cursor: pointer;
+            border-radius: 5px;
+            transition: background-color 0.3s ease;
+            width: 100%;
+            /* Make the button full-width */
+        }
+
+        button[type="submit"]:hover {
+            background-color: #e68a00;
+        }
+
+        .container {
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+            flex-wrap: wrap;
+            padding-top: 100px;
+        }
+
+        .contact-section,
+        .social-section {
+            flex: 0 1 50%;
+            margin-top: -100px;
+            max-width: 50%;
+            margin-bottom: 20px;
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .contact-section,
+            .social-section {
+                max-width: 100%;
+            }
+        }
+
+        h1 {
+            color: #333;
+        }
+
+        .social-links {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .social-link {
+            display: flex;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .social-link a {
+            margin-right: 20px;
+            text-decoration: none;
+        }
+
+        .social-link img {
+            width: 80px;
+            /* Adjust the size as needed */
+            height: 80px;
+            /* Ensure all logos are square */
+            border-radius: 50%;
+            /* Make the logo circular */
+        }
+
+        .id-box {
+            border: 2px solid #333;
+            border-radius: 20px;
+            padding: 10px;
+            width: 200px;
+            /* Adjust the width as needed */
+            height: 30px;
+            /* Adjust the height as needed */
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .item-center {
+            display: flex;
+            align-items: center;
+        }
+    </style>
+</head>
+
+<body>
+    <nav>
+        <div class="item-center">
+            <a href="Obese_Care.png"><img width="50" src="./Obese_Care.png" alt="Website Icon" /></a>
+            <a href="Home_page (1).htm">Home</a>
+            <a href="contact form.html">Contact
+                Us</a>
+            <a href="about us.html">About Us</a>
+            <div class="dropdown">
+                <button class="dropbtn">
+                    Overview
+                    <i class="fa fa-caret-down"></i>
+                </button>
+                <div class="dropdown-content">
+                    <a href="overview.html">All about Obesity</a>
+                    <a href="Symptoms.html">Symptoms</a>
+                    <a href="Causes.html">Causes</a>
+                    <a href="diagnosis.html">Diagnosis & tests</a>
+                    <a href="management.html">Managment & Treatment</a>
+                    <a href="prevention.html">Prevention</a>
+                </div>
+            </div>
+            <div class="dropdown">
+                <button class="dropbtn">
+                    Services
+                    <i class="fa fa-caret-down"></i>
+                </button>
+                <div class="dropdown-content">
+                    <a href="Plans.html">Treatment plans</a>
+                    <a href="recipies.htm">Recipes</a>
+                    <a href="Exercises.html">Exercises</a>
+                    <a href="Untitled-2.html">Body Composition</a>
+                    <a href="bmi page.html">BMI calculator</a>
+                    <a href="Testimonials.html">Testimonials</a>
+                    <a href="Medication.html">Medication</a>
+                </div>
+            </div>
+            <div class="dropdown">
+                <button class="dropbtn">
+                    More
+                    <i class="fa fa-caret-down"></i>
+                </button>
+                <div class="dropdown-content">
+                    <a href="services.html">Personal Plans</a>
+                    <a href="FAQ.html">FAQ</a>
+                    <a href="Untitled-1.html">Our Approach</a>
+                    <a href="terms&privacy.html">Terms&Privacy</a>
+                </div>
+    </nav>
+
+    <div class="container">
+        <div class="contact-section">
+            <!-- Contact Form Section -->
+            <section id="contact-form" class="contact-form">
+                <div class="container">
+                    <form id="contactForm" onsubmit="return validateForm()">
+                        <h2>Contact Us</h2>
+                        <div class="form-group">
+                            <label for="name">Name</label>
+                            <input type="text" id="name" name="name" required>
+                            <div id="nameError" class="error"></div>
+                        </div>
+                        <div class="form-group">
+                            <label for="email">Email</label>
+                            <input type="email" id="email" name="email" required>
+                            <div id="emailError" class="error"></div>
+                        </div>
+                        <div class="form-group">
+                            <label for="message">Message</label>
+                            <textarea id="message" name="message" rows="4" required></textarea>
+                            <div id="messageError" class="error"></div>
+                        </div>
+                        <button type="submit">Submit</button>
+                    </form>
+                </div>
+            </section>
+        </div>
+        <div class="social-section">
+            <!-- Connect with Us Section -->
+            <div class="container">
+                <div class="social-links">
+                    <h1>Connect with Us</h1>
+                    <div class="social-link">
+                        <a href="https://www.facebook.com/" target="_blank"><img src="fb.png" alt="Facebook"></a>
+                        <div class="id-box">@Obese Care</div>
+                    </div>
+
+                    <div class="social-link">
+                        <a href="https://www.instagram.com/" target="_blank"><img src="insta.png" alt="Instagram"></a>
+                        <div class="id-box">@Obese_care3</div>
+                    </div>
+
+                    <div class="social-link">
+                        <a href="https://twitter.com/" target="_blank"><img src="twitter.png" alt="Twitter"></a>
+                        <div class="id-box">@Obesecare</div>
+                    </div>
+
+                    <div class="social-link">
+                        <a href="https://wa.me/" target="_blank"><img src="whatsapp.png" alt="WhatsApp"></a>
+                        <div class="id-box">+91 1234567890</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2024 ObeseCare. All rights reserved.</p>
+    </footer>
+
+    <script>
+        document.getElementById('contactForm').addEventListener('submit', function (e) {
+            e.preventDefault();
+            var name = document.getElementById('name');
+            var email = document.getElementById('email');
+            var message = document.getElementById('message');
+            var nameError = document.getElementById('nameError');
+            var emailError = document.getElementById('emailError');
+            var messageError = document.getElementById('messageError');
+            var valid = true;
+            if (name.value.length < 2 || name.value.length > 50) {
+                nameError.textContent = 'Name must be between 2 and 50 characters.';
+                valid = false;
+            } else {
+                nameError.textContent = '';
+            }
+            if (!/^[\w-]+(\.[\w-]+)*@([\w-]+\.)+[a-zA-Z]{2,7}$/.test(email.value)) {
+                emailError.textContent = 'Invalid email address.';
+                valid = false;
+            } else {
+                emailError.textContent = '';
+            }
+            if (message.value.length < 10 || message.value.length > 500) {
+                messageError.textContent = 'Message must be between 10 and 500 characters.';
+                valid = false;
+            } else {
+                messageError.textContent = '';
+            }
+            if (valid) {
+                alert('Form submitted successfully!');
+            }
+        });
+    </script>
+</body>
+
+</html>

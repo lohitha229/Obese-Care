@@ -1,0 +1,971 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Home Page</title>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap" />
+    <style>
+        /* Your CSS styles here */
+        body {
+            font-family: "Roboto", sans-serif;
+            margin: 0;
+            padding: 0;
+            /* Gradient background */
+            background: linear-gradient(120deg, #d7e8ca, #fdfdfd);
+        }
+
+        header {
+            position: relative;
+            color: #ffffff;
+            /* Text color */
+            padding: 0px 0px;
+            /* Increase padding for more space */
+            text-align: center;
+        }
+
+        header .slideshow {
+            max-width: 100%;
+            /* Adjust the maximum width as needed */
+            height: 900px;
+            /* Set the height of the slideshow */
+            margin: 0 auto;
+            /* Center the slideshow horizontally */
+            overflow: hidden;
+            position: relative;
+        }
+
+        header .slideshow img {
+            width: 100%;
+            height: auto;
+            display: none;
+        }
+
+        header .slideshow img.active {
+            display: block;
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            overflow: hidden;
+            background-color: #214203;
+            position: fixed;
+            top: 0;
+            width: 100%;
+            z-index: 1000;
+            /* Ensure nav is above other elements */
+        }
+
+        nav a {
+            float: left;
+            display: block;
+            color: #fff;
+            text-align: center;
+            padding: 14px 20px;
+            text-decoration: none;
+        }
+
+        nav a:hover {
+            background-color: #ff6a13;
+        }
+
+        .dropdown {
+            float: left;
+            overflow: hidden;
+        }
+
+        .dropdown .dropbtn {
+            font-size: 16px;
+            border: none;
+            outline: none;
+            color: rgb(255, 255, 255);
+            padding: 14px 16px;
+            background-color: inherit;
+            font-family: inherit;
+            margin: 0;
+        }
+
+        .dropdown:hover .dropbtn {
+            background-color: #ff6a13;
+        }
+
+        .dropdown-content {
+            cursor: pointer;
+            display: none;
+            position: fixed;
+            background-color: #e4ffd0;
+            min-width: 160px;
+            box-shadow: 0px 8px 16px 0px rgba(0, 0, 0, 0.2);
+            /* z-index: 1; */
+            /* Increase z-index value */
+        }
+
+        .dropdown-content a {
+            float: none;
+            color: black;
+            padding: 12px 16px;
+            text-decoration: none;
+            display: block;
+            text-align: left;
+        }
+
+        .dropdown-content a:hover {
+            background-color: #ff6a13;
+        }
+
+        .dropdown:hover .dropdown-content {
+            display: block;
+        }
+
+        section {
+            padding: 0px;
+            position: relative;
+            margin-top: 200px;
+            /* Adjust to place slideshow below navigation */
+            padding-bottom: 20px;
+            /* Add padding to bottom for visual balance */
+        }
+
+        section .overlay-text {
+            position: absolute;
+            top: 50%;
+            right: 0px;
+            /* Adjust as needed */
+            transform: translateY(-50%);
+            color: #ffffff;
+            /* Text color */
+            text-align: right;
+        }
+
+        footer {
+            background-color: #214203;
+            color: #fff;
+            text-align: center;
+            padding: 10px 0;
+            position: fixed;
+            width: 100%;
+            bottom: 0;
+        }
+
+        .quiz-container {
+            max-width: 600px;
+            /* Adjust the maximum width as needed */
+            margin: 100px auto;
+            /* Center the quiz horizontally and adjust the top margin */
+            padding: 20px;
+            /* Add padding to the quiz */
+            background-color: #a7d8a9;
+            /* Quiz background color */
+            border-radius: 10px;
+            /* Rounded corners for the quiz */
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            /* Box shadow for the quiz */
+            position: relative;
+            /* Ensure positioning is relative */
+            z-index: 1;
+            /* Ensure the quiz box is positioned above other elements */
+        }
+
+        .quiz-container button {
+            margin-top: 10px;
+            padding: 10px 20px;
+            background-color: #214203;
+            color: #fff;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        .quiz-container button:hover {
+            background-color: #3e8e41;
+        }
+
+        .quiz-container button:focus {
+            outline: none;
+        }
+
+        .quiz-container button.selected {
+            background-color: #3e8e41;
+        }
+
+        .quiz-container button.selected:hover {
+            background-color: #3e8e41;
+        }
+
+        /* Chatbot styles */
+        #chat-container {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            width: 300px;
+            background-color: #fff;
+            border-radius: 10px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+            display: block;
+            /* Changed from display: none; */
+        }
+
+        #chat-header {
+            background-color: #ff6a13;
+            color: #fff;
+            padding: 10px;
+            border-top-left-radius: 10px;
+            border-top-right-radius: 10px;
+            cursor: pointer;
+        }
+
+        #chat-body {
+            padding: 10px;
+            max-height: 200px;
+            overflow-y: auto;
+        }
+
+        .chat-message {
+            margin-bottom: 10px;
+            padding: 5px;
+            border-radius: 5px;
+        }
+
+        .user-message {
+            background-color: #d4d4d4;
+            text-align: right;
+        }
+
+        .bot-message {
+            background-color: #e0e0e0;
+        }
+
+        #chat-input {
+            width: calc(100% - 70px);
+            padding: 5px;
+            margin-right: 5px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+        }
+
+        #chat-submit {
+            width: 60px;
+            padding: 6px;
+            border: none;
+            border-radius: 5px;
+            background-color: #ff6a13;
+            color: #fff;
+            cursor: pointer;
+        }
+
+        .why-our-website {
+            background-color: #214203;
+            color: #fff;
+            text-align: center;
+            padding: 50px 0;
+        }
+
+        .why-our-website h2 {
+            font-size: 32px;
+            margin-bottom: 20px;
+        }
+
+        .why-our-website p {
+            font-size: 18px;
+            margin-bottom: 30px;
+        }
+
+        .why-our-website img {
+            max-width: 100%;
+            height: auto;
+            border-radius: 10px;
+        }
+
+        input[type="text"],
+        input[type="password"] {
+            width: 100%;
+            padding: 12px 20px;
+            margin: 8px 0;
+            display: inline-block;
+            border: 1px solid #ccc;
+            box-sizing: border-box;
+        }
+
+        /* Set a style for all buttons */
+        .loginButton {
+            background-color: #ff6a13;
+            color: rgb(255, 255, 255);
+            padding: 14px 20px;
+            margin: 8px 0;
+            border: none;
+            cursor: pointer;
+            float: right;
+            /* Add this line to float the button to the right */
+            margin-left: 10px;
+        }
+
+        .loginButton:hover {
+            opacity: 0.8;
+        }
+
+        /* Extra styles for the cancel button */
+        .cancelbtn {
+            width: auto;
+            padding: 10px 18px;
+            background-color: #f44336;
+        }
+
+        .signupbtn {
+            width: auto;
+            padding: 10px 18px;
+            background-color: #5cb85c;
+        }
+
+        /* Center the image and position the close button */
+        .imgcontainer {
+            text-align: center;
+            margin: 24px 0 12px 0;
+            position: relative;
+        }
+
+        img.avatar {
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+        }
+
+        .container {
+            padding: 16px;
+        }
+
+        span.psw {
+            float: right;
+            padding-top: 16px;
+        }
+
+        /* The Modal (background) */
+        .modal {
+            display: none;
+            /* Hidden by default */
+            position: fixed;
+            /* Stay in place */
+            z-index: 1;
+            /* Sit on top */
+            left: 0;
+            top: 0;
+            width: 100%;
+            /* Full width */
+            height: 100%;
+            /* Full height */
+            overflow: auto;
+            /* Enable scroll if needed */
+            background-color: rgba(0, 0, 0, 0.4);
+            /* Black w/ opacity */
+            padding-top: 20px;
+            padding-bottom: 100px;
+        }
+
+        /* Modal Content/Box */
+        .modal-content {
+            background-color: #a7e4aa;
+            margin: 5% auto 15% auto;
+            /* 5% from the top, 15% from the bottom and centered */
+            border: 1px solid #888;
+            width: 50%;
+            /* Could be more or less, depending on screen size */
+        }
+
+        /* The Close Button (x) */
+        .close {
+            position: absolute;
+            right: 25px;
+            top: 0;
+            color: #b81414;
+            font-size: 35px;
+            font-weight: bold;
+        }
+
+        .close:hover,
+        .close:focus {
+            color: red;
+            cursor: pointer;
+        }
+
+        /* Add Zoom Animation */
+        .animate {
+            -webkit-animation: animatezoom 0.6s;
+            animation: animatezoom 0.6s;
+        }
+
+        @-webkit-keyframes animatezoom {
+            from {
+                -webkit-transform: scale(0);
+            }
+
+            to {
+                -webkit-transform: scale(1);
+            }
+        }
+
+        @keyframes animatezoom {
+            from {
+                transform: scale(0);
+            }
+
+            to {
+                transform: scale(1);
+            }
+        }
+
+        /* Change styles for span and cancel button on extra small screens */
+        @media screen and (max-width: 300px) {
+            span.psw {
+                display: block;
+                float: none;
+            }
+
+            .cancelbtn {
+                width: 100%;
+            }
+        }
+
+        /* Add this CSS to style the signup button */
+        .signupButton {
+            background-color: #ff6a13;
+            color: rgb(255, 255, 255);
+            padding: 14px 20px;
+            margin: 8px 0;
+            border: none;
+            cursor: pointer;
+            float: right;
+            margin-left: 20px;
+            margin-right: 20px;
+            /* Add this line to float the button to the right */
+        }
+
+        .signupButton:hover {
+            opacity: 0.8;
+        }
+
+        /* Styles for the modal */
+        #id02 {
+            display: none;
+            /* Hidden by default */
+            position: fixed;
+            /* Stay in place */
+            z-index: 1;
+            /* Sit on top */
+            left: 0;
+            top: 0;
+            width: 100%;
+            /* Full width */
+            height: 100%;
+            /* Full height */
+            overflow: auto;
+            /* Enable scroll if needed */
+            background-color: rgba(0, 0, 0, 0.4);
+            /* Black w/ opacity */
+            padding-top: 20px;
+            padding-bottom: 100px;
+        }
+
+        /* Modal Content/Box */
+        .modal-content {
+            background-color: #a7e4aa;
+            margin: 5% auto 15% auto;
+            /* 5% from the top, 15% from the bottom and centered */
+            border: 1px solid #888;
+            width: 50%;
+            /* Could be more or less, depending on screen size */
+        }
+
+        /* The Close Button (x) */
+        .close {
+            position: absolute;
+            right: 25px;
+            top: 0;
+            color: #b81414;
+            font-size: 35px;
+            font-weight: bold;
+        }
+
+        .close:hover,
+        .close:focus {
+            color: red;
+            cursor: pointer;
+        }
+
+        /* Add Zoom Animation */
+        .animate {
+            -webkit-animation: animatezoom 0.6s;
+            animation: animatezoom 0.6s;
+        }
+
+        .item-center {
+            display: flex;
+            align-items: center;
+        }
+
+        .space-evenly {
+            display: flex;
+            justify-content: space-evenly;
+        }
+
+        .space-between {
+            display: flex;
+            justify-content: space-between
+        }
+    </style>
+</head>
+
+<body>
+    <nav>
+        <div class="item-center">
+            <a href="Obese_Care.png"><img width="50" src="./Obese_Care.png" alt="Website Icon" /></a>
+            <a href="Home_page (1).htm">Home</a>
+            <a href="contact form.html">ContactUs</a>
+            <a href="about us.html">About Us</a>
+            <div class="dropdown">
+                <button class="dropbtn">
+                    Overview
+                    <i class="fa fa-caret-down"></i>
+                </button>
+                <div class="dropdown-content">
+                    <a href="overview.html">All about Obesity</a>
+                    <a href="Symptoms.html">Symptoms</a>
+                    <a href="Causes.html">Causes</a>
+                    <a href="diagnosis.html">Diagnosis & tests</a>
+                    <a href="management.html">Managment & Treatment</a>
+                    <a href="prevention.html">Prevention</a>
+                </div>
+            </div>
+            <div class="dropdown">
+                <button class="dropbtn">
+                    Services
+                    <i class="fa fa-caret-down"></i>
+                </button>
+                <div class="dropdown-content">
+                    <a href="Plans.html">Treatment plans</a>
+                    <a href="recipies.htm">Recipes</a>
+                    <a href="Exercises.html">Exercises</a>
+                    <a href="Untitled-2.html">Body Composition</a>
+                    <a href="bmi page.html">BMI calculator</a>
+                    <a href="Testimonials.html">Testimonials</a>
+                    <a href="Medication.html">Medication</a>
+                </div>
+            </div>
+            <div class="dropdown">
+                <button class="dropbtn">
+                    More
+                    <i class="fa fa-caret-down"></i>
+                </button>
+                <div class="dropdown-content">
+                    <a href="services.html">Personal Plans</a>
+                    <a href="FAQ.html">FAQ</a>
+                    <a href="Untitled-1.html">Our Approach</a>
+                    <a href="terms&privacy.html">Terms&Privacy</a>
+                </div>
+            </div>
+        </div>
+        <div class="item-center">
+            <button class="loginButton" onclick="document.getElementById('id01').style.display='block'"
+                style="width: auto">
+                Login
+            </button>
+            <button class="signupButton" onclick="document.getElementById('id02').style.display='block'"
+                style="width: auto">
+                Sign Up
+            </button>
+        </div>
+    </nav>
+    <div>
+        <div class="slideshow">
+            <img class="slideshow-img active" width="100%" src="image1 - Copy.jpg" alt="Slide 1" />
+            <img class="slideshow-img" width="100%" src="image2.jpg" alt="Slide 2" />
+        </div>
+
+        <h1 style="color: #166f10; font-size: 100px;text-align: center;"><i>OBESECARE</i></h1>
+        <p style="color: #166f10; font-size: 70px;text-align: center;">
+            Transforming Health, One Goal at a Time
+        </p>
+    </div>
+
+    <div style="text-align: center; padding: 20px">
+        <p>
+            <b style="color: rgb(45, 66, 50); font-size: 25px; font-style: italic">
+                Welcome to (name of website), your all-in-one solution for managing obesity. Access personalized meal
+                plans, tailored exercise routines, and advanced tracking tools to achieve your weight loss goals
+                effectively. Explore nutritious recipes, diverse workouts, and track your progress seamlessly. Join us
+                today and take control of your weight management journey for a healthier, happier you!
+            </b>
+        </p>
+        <p style="color: rgb(45, 66, 50); font-size: 20px">
+            Take the below quiz to understand the assessment of your current habits
+        </p>
+    </div>
+
+
+    <div id="id01" class="modal">
+        <form class="modal-content animate" action="/action_page.php" method="post">
+            <div class="imgcontainer">
+                <span onclick="document.getElementById('id01').style.display='none'" class="close"
+                    title="Close Modal">&times;</span>
+                <img src="login-avatar.png" alt="Avatar" class="avatar" />
+            </div>
+
+            <div class="container">
+                <label for="uname"><b>Username</b></label>
+                <input type="text" placeholder="Enter Username" name="uname" required />
+
+                <label for="psw"><b>Password</b></label>
+                <input type="password" placeholder="Enter Password" name="psw" required />
+
+                <button type="submit">Login</button>
+                <label>
+                    <input type="checkbox" checked="checked" name="remember" />
+                    Remember me
+                </label>
+            </div>
+
+            <div class="container" style="background-color: #bbcfa7">
+                <button type="button" onclick="document.getElementById('id01').style.display='none'" class="cancelbtn">
+                    Cancel
+                </button>
+                <span class="psw">Forgot <a href="#">password?</a></span>
+            </div>
+        </form>
+    </div>
+
+
+    <div id="id02" class="modal">
+        <form class="modal-content animate" action="/action_page.php" method="post">
+            <div class="imgcontainer">
+                <span onclick="document.getElementById('id02').style.display='none'" class="close"
+                    title="Close Modal">&times;</span>
+            </div>
+            <div class="container">
+                <h1>Sign Up</h1>
+                <p>Please fill in this form to create an account.</p>
+                <hr />
+
+                <label for="email">Email</label>
+                <input type="text" placeholder="obesecare@gmail.com" name="email" required />
+
+                <label for="password">Password</label>
+                <input type="password" placeholder="Password" name="password" required />
+
+                <label for="passwordRepeat">Repeat Password</label>
+                <input type="password" placeholder="Repeat Password" name="passwordRepeat" required />
+
+                <label>
+                    <input type="checkbox" checked="checked" name="remember" />
+                    Remember me
+                </label>
+
+                <p style="font-size: 15px">
+                    By creating an account you agree to our
+                    <a href="#" style="color: dodgerblue">Terms & Privacy</a>.
+                </p>
+
+                <div class="clearFix">
+                    <button type="button" class="cancelbtn"
+                        onclick="document.getElementById('id02').style.display='none'">
+                        Cancel
+                    </button>
+                    <button type="submit" class="signupbtn">Sign Up</button>
+                </div>
+            </div>
+        </form>
+    </div>
+
+
+
+    <div class="quiz-container" id="quiz-container">
+        <h2 id="question"></h2>
+        <div class="space-evenly" id="options"></div>
+        <div class="space-between">
+            <button id="previous" onclick="prevQuestion()">Previous</button>
+            <button id="next" onclick="nextQuestion()">Next</button>
+            <button id="submit" onclick="submit()">Submit</button>
+        </div>
+        <div id="score-container"></div>
+    </div>
+
+    <section class="why-our-website">
+        <h2>Why Choose Our Website?</h2>
+        <p>
+            Welcome to our website, where we offer holistic solutions for conquering
+            obesity and realizing your weight loss aspirations. Just as our slogan
+            suggests, we guide you on a journey to success, one step at a time,
+            fostering health and happiness along the way. Join us and embrace a path
+            to a healthier, more fulfilling life.
+        </p>
+        <img src="heal.png" alt="Why Our Website" />
+        <div>
+            <p>All Rights Reserved &#169; 2024</p>
+        </div>
+    </section>
+
+    <!-- Chatbot container -->
+    <div id="chat-container">
+        <div id="chat-header" onclick="toggleChat()">Chatbot</div>
+        <div id="chat-body"></div>
+        <input type="text" id="chat-input" placeholder="Type your message..." />
+        <button id="chat-submit" onclick="sendMessage()">Send</button>
+    </div>
+
+    <script>
+        // JavaScript code for the quiz
+        var currentQuestion = 0; // Keep track of the current question
+        var userAnswers = []; // Array to store user's answers
+
+        // Define the function to display the current question
+        // Define the function to display the current question
+        function displayQuestion() {
+            var questionContainer = document.getElementById("question");
+            var optionsContainer = document.getElementById("options");
+            var question = questions[currentQuestion];
+
+            questionContainer.textContent = question.question;
+
+            // Clear previous options
+            optionsContainer.innerHTML = "";
+
+            // Add options
+            question.options.forEach(function (option, index) {
+                var button = document.createElement("button");
+                button.textContent = option;
+                button.onclick = function () {
+                    selectOption(index);
+                };
+                optionsContainer.appendChild(button);
+            });
+
+            // Show or hide the submit button based on the current question
+            var submitButton = document.getElementById("submit");
+            var nextButton = document.getElementById("next");
+            if (currentQuestion === questions.length - 1) {
+                submitButton.style.display = "block";
+                nextButton.style.display = "none"; // Hide the next button on the last question
+            } else {
+                submitButton.style.display = "none";
+                nextButton.style.display = "block";
+            }
+        }
+
+        // Define the function to go to the previous question
+        function prevQuestion() {
+            if (currentQuestion > 0) {
+                currentQuestion--;
+                displayQuestion();
+            }
+        }
+
+        // Define the function to go to the next question
+        function nextQuestion() {
+            if (currentQuestion < questions.length - 1) {
+                currentQuestion++;
+                displayQuestion();
+            }
+        }
+
+        // Define the function to handle when an option is selected
+        function selectOption(index) {
+            var options = document.querySelectorAll("#options button");
+            options.forEach(function (option, i) {
+                option.classList.remove("selected");
+                if (i === index) {
+                    option.classList.add("selected");
+                    userAnswers[currentQuestion] = index; // Store the selected option
+                }
+            });
+        }
+
+        // Define the function to handle when the user submits the quiz
+        function submit() {
+            var scoreContainer = document.getElementById("score-container");
+            var totalScore = 0;
+
+            // Analyze user answers and calculate total score
+            userAnswers.forEach(function (answer, index) {
+                var question = questions[index];
+                var selectedOption = question.options[answer];
+
+                // Add logic to analyze user responses and calculate score
+                if (index === 0) {
+                    if (selectedOption === "Poor") {
+                        totalScore += 1;
+                    } else if (selectedOption === "Fair") {
+                        totalScore += 2;
+                    } else if (selectedOption === "Good") {
+                        totalScore += 3;
+                    } else if (selectedOption === "Excellent") {
+                        totalScore += 4;
+                    }
+                } else if (index === 1) {
+                    // Add similar logic for other questions
+                }
+            });
+
+            // Display message based on total score
+            var message;
+            if (totalScore >= 10) {
+                message = "You're doing great! Keep up the good work!";
+            } else if (totalScore >= 6) {
+                message =
+                    "You're on the right track, but there's room for improvement.";
+            } else {
+                message =
+                    "It seems like there's some room for improvement. Let's work on that!";
+            }
+            scoreContainer.innerHTML = "<p>" + message + "</p>";
+        }
+
+        // Sample quiz questions
+        var questions = [
+            {
+                question: "How would you rate your current diet?",
+                options: ["Poor", "Fair", "Good", "Excellent"],
+                answer: -1, // Index of the correct answer
+            },
+            {
+                question: "How often do you engage in physical exercise?",
+                options: [
+                    "Rarely or never",
+                    "1-2 times per week",
+                    "3-5 times per week",
+                    "Daily",
+                ],
+                answer: -1, // Index of the correct answer
+            },
+            {
+                question: "How would you rate the quality of your sleep?",
+                options: ["Poor", "Fair", "Good", "Excellent"],
+                answer: -1, // Index of the correct answer
+            },
+            {
+                question: "How would you rate your stress levels?",
+                options: ["High", "Moderate", "Low", "Very low"],
+                answer: -1, // Index of the correct answer
+            },
+            {
+                question:
+                    "Do you have any existing health conditions related to weight management (e.g., diabetes, hypertension)?",
+                options: ["Yes", "No"],
+                answer: -1, // Index of the correct answer
+            },
+            // Add more questions as needed
+        ];
+
+        // Display the first question when the page loads
+        displayQuestion();
+        // JavaScript code for the chatbot
+        var chatContainer = document.getElementById("chat-container");
+        var chatInput = document.getElementById("chat-input");
+        var chatBody = document.getElementById("chat-body");
+
+        // Toggle chatbot visibility
+        function toggleChat() {
+            var chatBody = document.getElementById("chat-body");
+            var chatInput = document.getElementById("chat-input");
+            var chatSubmit = document.getElementById("chat-submit");
+
+            if (chatBody.style.display === "block") {
+                // Minimize chatbox
+                chatBody.style.display = "none";
+                chatInput.style.display = "none";
+                chatSubmit.style.display = "none";
+            } else {
+                // Maximize chatbox
+                chatBody.style.display = "block";
+                chatInput.style.display = "block";
+                chatSubmit.style.display = "block";
+            }
+        }
+
+        // Send message to the chat
+        function sendMessage() {
+            var userMessage = chatInput.value;
+            if (userMessage.trim() === "") return;
+            appendMessage(userMessage, true);
+            chatInput.value = "";
+            // Implement logic to handle user message and generate bot response
+            var botResponse = generateBotResponse(userMessage);
+            setTimeout(function () {
+                appendMessage(botResponse, false);
+            }, 1000);
+        }
+
+        // Append message to the chat
+        function appendMessage(message, isUser) {
+            var messageElement = document.createElement("div");
+            messageElement.textContent = message;
+            messageElement.classList.add("chat-message");
+            if (isUser) {
+                messageElement.classList.add("user-message");
+            } else {
+                messageElement.classList.add("bot-message");
+            }
+            chatBody.appendChild(messageElement);
+            chatBody.scrollTop = chatBody.scrollHeight;
+        }
+
+        // Generate bot response (dummy logic for demonstration)
+        function generateBotResponse(userMessage) {
+            var lowercaseMessage = userMessage.toLowerCase();
+            var botResponses = {
+                hello: "Hello! How can I assist you today?",
+                "how are you": "I'm just a bot, but I'm here to help you!",
+                "thank you": "You're welcome!",
+                bye: "Goodbye! Feel free to reach out if you need anything else.",
+                diet: "Maintaining a healthy diet is crucial for weight management. Consider incorporating more fruits, vegetables, and whole grains into your meals.",
+                exercise:
+                    "Regular physical exercise is essential for weight management. Aim for at least 30 minutes of moderate-intensity exercise most days of the week.",
+                sleep:
+                    "Adequate sleep is important for weight management. Aim for 7-9 hours of quality sleep each night to support your overall health.",
+                stress:
+                    "Managing stress is key to successful weight management. Consider practicing relaxation techniques such as meditation, yoga, or deep breathing exercises.",
+                "health conditions":
+                    "If you have existing health conditions related to weight management, it's important to work closely with your healthcare provider to develop a comprehensive plan to manage your health.",
+                "meal plan":
+                    "Creating a personalized meal plan can help you achieve your weight management goals. Consider consulting with a registered dietitian for expert guidance.",
+                "exercise routine":
+                    "Developing a tailored exercise routine that includes a mix of cardiovascular exercise, strength training, and flexibility exercises can support your weight management efforts.",
+            };
+
+            for (var key in botResponses) {
+                if (lowercaseMessage.includes(key)) {
+                    return botResponses[key];
+                }
+            }
+
+            return "I'm sorry, I didn't understand that. Can you please rephrase?";
+        }
+
+        // JavaScript for slideshow
+        var slideIndex = 0;
+        carousel();
+
+        function carousel() {
+            var i;
+            var slides = document.getElementsByClassName("slideshow-img");
+            for (i = 0; i < slides.length; i++) {
+                slides[i].style.display = "none";
+            }
+            slideIndex++;
+            if (slideIndex > slides.length) {
+                slideIndex = 1;
+            }
+            slides[slideIndex - 1].style.display = "block";
+            setTimeout(carousel, 2000); // Change image every 2 seconds
+        }
+
+        var modal = document.getElementById("id01");
+
+        // When the user clicks anywhere outside of the modal, close it
+        window.onclick = function (event) {
+            if (event.target == modal) {
+                modal.style.display = "none";
+            }
+        };
+    </script>
+</body>
+
+</html>

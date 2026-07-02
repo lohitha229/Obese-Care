@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>management</title>
+    <style>
+    body {
+            font-family: "Roboto", sans-serif;
+            margin: 0;
+            padding: 0;
+            /* Gradient background */
+            background: linear-gradient(120deg, #d7e8ca, #fdfdfd);
+        }
+
+        header {
+            position: relative;
+            color: #ffffff;
+            /* Text color */
+            padding: 0px 0px;
+            /* Increase padding for more space */
+            text-align: center;
+        }
+
+
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            overflow: hidden;
+            background-color: #214203;
+            position: fixed;
+            top: 0;
+            width: 100%;
+            z-index: 1000;
+            /* Ensure nav is above other elements */
+        }
+
+        nav a {
+            float: left;
+            display: block;
+            color: #fff;
+            text-align: center;
+            padding: 14px 20px;
+            text-decoration: none;
+        }
+        nav a:hover{
+            background-color:#ff6a13;
+        }
+
+        .dropdown {
+            float: left;
+            overflow: hidden;
+        }
+
+        .dropdown .dropbtn {
+            font-size: 16px;
+            border: none;
+            outline: none;
+            color: rgb(255, 255, 255);
+            padding: 14px 16px;
+            background-color: inherit;
+            font-family: inherit;
+            margin: 0;
+        }
+        .dropdown:hover .dropbtn {
+            background-color:#ff6a13;
+        }
+
+        .dropdown-content {
+            cursor: pointer;
+            display: none;
+            position: fixed;
+            background-color: #e4ffd0;
+            min-width: 160px;
+            box-shadow: 0px 8px 16px 0px rgba(0, 0, 0, 0.2);
+            /* z-index: 1; */
+            /* Increase z-index value */
+        }
+
+        .dropdown-content a {
+            float: none;
+            color: black;
+            padding: 12px 16px;
+            text-decoration: none;
+            display: block;
+            text-align: left;
+        }
+
+        .dropdown-content a:hover {
+            background-color: #ff6a13;
+        }
+
+        .dropdown:hover .dropdown-content {
+            display: block;
+        }
+
+
+.content {
+    padding: 20px;
+    margin-top: 120px; /* Increase the margin-top value to create more space between the navigation bar and content */
+    padding-bottom: 50px; /* Add padding to the bottom of the content area equal to the height of the footer */
+    overflow-y: auto; /* Add vertical scroll to the content */
+}
+
+.content p,
+.content b,
+.content ul,
+.content ul li {
+    font-size: 16px; /* Set the font size */
+    line-height: 1.6; /* Set the line height */
+}
+
+.content p {
+    text-align: justify; /* Align paragraphs */
+}
+
+.content b {
+    font-weight: bold; /* Apply bold font weight to <b> elements */
+}
+
+.content ul {
+    list-style-type: disc; /* Use disc bullets for unordered lists */
+    padding-left: 20px; /* Add left padding to the lists */
+}
+
+.content ul li {
+    margin-bottom: 10px; /* Add bottom margin to list items */
+    font-size: 16px; /* Set the font size */
+}
+
+footer {
+    background-color: #214203;
+    color: #fff;
+    text-align: center;
+    padding: 10px 0;
+    width: 100%;
+    position: fixed; /* Change position to fixed */
+    bottom: 0;
+}
+    </style>
+</head>
+<body>
+    <header>
+        <nav>
+            <div class="item-center">
+                <a href="Obese_Care.png"><img width="50" src="./Obese_Care.png" alt="Website Icon" /></a>
+                <a href="Home_page (1).htm">Home</a>
+                <a href="contact form.html">Contact
+                    Us</a>
+                <a href="about us.html">About Us</a>
+                <div class="dropdown">
+                    <button class="dropbtn">
+                        Overview
+                        <i class="fa fa-caret-down"></i>
+                    </button>
+                    <div class="dropdown-content">
+                        <a href="overview.html">All about Obesity</a>
+                        <a href="Symptoms.html">Symptoms</a>
+                        <a href="Causes.html">Causes</a>
+                        <a href="diagnosis.html">Diagnosis & tests</a>
+                        <a href="management.html">Managment & Treatment</a>
+                        <a href="prevention.html">Prevention</a>
+                    </div>
+                </div>
+                <div class="dropdown">
+                    <button class="dropbtn">
+                        Services
+                        <i class="fa fa-caret-down"></i>
+                    </button>
+                    <div class="dropdown-content">
+                        <a href="Plans.html">Treatment plans</a>
+                        <a href="recipies.htm">Recipes</a>
+                        <a href="Exercises.html">Exercises</a>
+                        <a href="Untitled-2.html">Body Composition</a>
+                        <a href="bmi page.html">BMI calculator</a>
+                        <a href="Testimonials.html">Testimonials</a>
+                        <a href="Medication.html">Medication</a>
+                    </div>
+                </div>
+                <div class="dropdown">
+                    <button class="dropbtn">
+                        More
+                        <i class="fa fa-caret-down"></i>
+                    </button>
+                    <div class="dropdown-content">
+                        <a href="services.html">Personal Plans</a>
+                        <a href="FAQ.html">FAQ</a>
+                        <a href="Untitled-1.html">Our Approach</a>
+                        <a href="terms&privacy.html">Terms&Privacy</a>
+                        </div>
+        </nav>
+    </header>
+    <section class="content">
+        <div>
+            <b>How to Prevent Obesity?</b><br>
+            <p>Preventing obesity is more manageable than addressing it once it's established. Once your body reaches a new higher "set point" for weight, it strives to maintain that baseline weight, making weight loss efforts challenging.</p>
+            <p>If you've noticed a trend of recent weight gain in yourself or your child, or if there's a family history of obesity, taking proactive steps now can help prevent future weight-related struggles. Here are some strategies:</p>
+            <ul><li><p><b>Make small dietary changes:</b> Evaluate your daily snacking habits or indulgences, like sugary drinks, which can be high in calories. Consider healthier alternatives. Even a slight reduction of 150 extra calories a day can prevent gaining 10 pounds in a year.</p></li>
+            <li><p><b>Incorporate more physical activity:</b>Think about ways to burn an additional 150 calories daily. This could involve activities like hiking, using an elliptical machine, or taking a brisk walk with your dog.</p></li>
+            <li><p><b>Shop wisely:</b>Fill your pantry with nutritious whole foods and reserve sweets and treats for occasional indulgences outside the home. Whole foods, rich in fiber and with lower glycemic index, help stabilize blood sugar levels compared to processed snacks.</p></li>
+            <li><p><b>Promote overall well-being:</b>Reduce sedentary screen time, prioritize outdoor activities, and manage stress levels while ensuring sufficient sleep. Focus on adopting positive lifestyle changes and healthy habits rather than solely fixating on weight-related outcomes.</p></li></ul>
+        </div>
+    </section>
+    <footer>
+        <p>&copy; 2024 Weight Management</p>
+    </footer>
+</body>
+</html>

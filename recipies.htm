@@ -1,0 +1,496 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Weight Loss Recipes</title>
+    <style>
+        /* CSS styles for improved layout */
+        body {
+            font-family: "Roboto", sans-serif;
+            margin: 0;
+            padding: 0;
+            /* Gradient background */
+            background: linear-gradient(120deg, #d7e8ca, #fdfdfd);
+        }
+
+        header {
+            position: relative;
+            color: #ffffff;
+            /* Text color */
+            padding: 0px 0px;
+            /* Increase padding for more space */
+            text-align: center;
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            overflow: hidden;
+            background-color: #214203;
+            position: fixed;
+            top: 0;
+            width: 100%;
+            z-index: 1000;
+            /* Ensure nav is above other elements */
+        }
+
+        nav .nav-left {
+            display: flex;
+            align-items: center;
+        }
+
+        nav a {
+            float: left;
+            display: block;
+            color: #fff;
+            text-align: center;
+            padding: 14px 20px;
+            text-decoration: none;
+        }
+
+        nav a:hover {
+            background-color: #ff6a13;
+        }
+
+        .dropdown {
+            float: left;
+            overflow: hidden;
+        }
+
+        .dropdown .dropbtn {
+            font-size: 16px;
+            border: none;
+            outline: none;
+            color: rgb(255, 255, 255);
+            padding: 14px 16px;
+            background-color: inherit;
+            font-family: inherit;
+            margin: 0;
+        }
+
+        .dropdown:hover .dropbtn {
+            background-color: #ff6a13;
+        }
+
+        .dropdown-content {
+            cursor: pointer;
+            display: none;
+            position: fixed;
+            background-color: #e4ffd0;
+            min-width: 160px;
+            box-shadow: 0px 8px 16px 0px rgba(0, 0, 0, 0.2);
+            /* z-index: 1; */
+            /* Increase z-index value */
+        }
+
+        .dropdown-content a {
+            float: none;
+            color: black;
+            padding: 12px 16px;
+            text-decoration: none;
+            display: block;
+            text-align: left;
+        }
+
+        .dropdown-content a:hover {
+            background-color: #ff6a13;
+        }
+
+        .dropdown:hover .dropdown-content {
+            display: block;
+        }
+
+        .search-bar {
+            margin-left: auto;
+        }
+
+        .search-bar input[type="text"] {
+            padding: 10px;
+            margin-right: 10px;
+        }
+
+        .search-bar button {
+            padding: 10px 20px;
+            background-color: #214203;
+            color: #ffffff;
+            border: none;
+            cursor: pointer;
+        }
+
+        aside {
+            width: 250px;
+            background-color: #ffffff;
+            padding: 20px;
+            box-sizing: border-box;
+            overflow-y: auto;
+            /* Enable vertical scroll if content overflows */
+            position: fixed;
+            top: 0;
+            bottom: 100px;
+            /* Adjust this value to ensure it doesn't overlap the footer */
+            right: 0;
+        }
+
+        #selected-recipes {
+            margin-bottom: 20px;
+            /* Add margin at the bottom */
+        }
+
+        .meal-container {
+            display: flex;
+            justify-content: center;
+            /* Center-align recipe cards */
+            flex-wrap: wrap;
+            /* Allow cards to wrap */
+            max-width: 1100px;
+            /* Adjust max-width for better layout */
+            margin: 0 auto;
+            /* Center the container */
+        }
+
+        section {
+            margin-bottom: 40px;
+        }
+
+        h2 {
+            color: #214203;
+        }
+
+        .recipes {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+            justify-content: center;
+            margin-top: 40px;
+            /* Add margin at the top */
+        }
+
+        .recipe-card {
+            border: 1px solid #ccc;
+            padding: 20px;
+            border-radius: 5px;
+            background-color: #ffffff;
+            transition: transform 0.3s ease;
+            position: relative;
+        }
+
+        .recipe-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .recipe-card img {
+            max-width: 100%;
+            border-radius: 5px;
+            margin-bottom: 10px;
+        }
+
+        .recipe-details {
+            display: none;
+            position: absolute;
+            top: calc(100% + 10px);
+            left: 0;
+            width: 100%;
+            background-color: rgba(0, 0, 0, 0.7);
+            color: #ffffff;
+            padding: 10px;
+            border-radius: 5px;
+            box-sizing: border-box;
+            transition: opacity 0.3s ease;
+            opacity: 0;
+            z-index: 1000;
+        }
+
+        .recipe-card:hover .recipe-details {
+            display: block;
+            opacity: 1;
+            top: auto;
+            /* Reset top */
+            bottom: 100%;
+            /* Position above the recipe card */
+        }
+
+        footer {
+            background-color: #214203;
+            color: #ffffff;
+            text-align: center;
+            padding: 10px 0;
+            position: fixed;
+            width: 100%;
+            bottom: 0;
+        }
+
+    </style>
+</head>
+<body>
+    <header>
+        <h1>Weight Loss Recipes</h1>
+        <nav>
+            <div class="nav-left">
+                <a href="Obese_Care.png"><img width="50" src="./Obese_Care.png" alt="Website Icon" /></a>
+                <a href="Home_page (1).htm">Home</a>
+                <a href="contact form.html">Contact Us</a>
+                <a href="about us.html">About Us</a>
+                <div class="dropdown">
+                    <button class="dropbtn">
+                        Overview
+                        <i class="fa fa-caret-down"></i>
+                    </button>
+                    <div class="dropdown-content">
+                        <a href="overview.html">All about Obesity</a>
+                        <a href="Symptoms.html">Symptoms</a>
+                        <a href="Causes.html">Causes</a>
+                        <a href="diagnosis.html">Diagnosis & tests</a>
+                        <a href="management.html">Managment & Treatment</a>
+                        <a href="prevention.html">Prevention</a>
+                    </div>
+                </div>
+                <div class="dropdown">
+                    <button class="dropbtn">
+                        Services
+                        <i class="fa fa-caret-down"></i>
+                    </button>
+                    <div class="dropdown-content">
+                        <a href="Plans.html">Treatment plans</a>
+                        <a href="recipies.htm">Recipes</a>
+                        <a href="Exercises.html">Exercises</a>
+                        <a href="Untitled-2.html">Body Composition</a>
+                        <a href="bmi page.html">BMI calculator</a>
+                        <a href="Testimonials.html">Testimonials</a>
+                        <a href="Medication.html">Medication</a>
+                    </div>
+                </div>
+                <div class="dropdown">
+                    <button class="dropbtn">
+                        More
+                        <i class="fa fa-caret-down"></i>
+                    </button>
+                    <div class="dropdown-content">
+                        <a href="services.html">Personal Plans</a>
+                        <a href="FAQ.html">FAQ</a>
+                        <a href="Untitled-1.html">Our Approach</a>
+                        <a href="terms&privacy.html">Terms&Privacy</a>
+                    </div>
+                </div>
+            </div>
+            <div class="search-bar">
+                <input type="text" id="search" placeholder="Search recipes...">
+                <button onclick="searchRecipes()">Search</button>
+            </div>
+        </nav>
+    </header>
+
+    
+
+    <main>
+        <div class="meal-container">
+            <section id="breakfast">
+                
+                <h2>Breakfast Recipes</h2>
+                <h3>Vegetarian</h3>
+                <div class="recipes" id="breakfast-recipes-veg"></div>
+                <h3>Non-Vegetarian</h3>
+                <div class="recipes" id="breakfast-recipes-nonveg"></div>
+       
+            
+            </section>
+            
+            <section id="lunch">
+                <h2>Lunch Recipes</h2>
+                <h3>Vegetarian</h3>
+                <div class="recipes" id="lunch-recipes-veg"></div>
+                <h3>Non-Vegetarian</h3>
+                <div class="recipes" id="lunch-recipes-nonveg"></div>
+            
+            
+            </section>
+            
+            <section id="dinner">
+                <h2>Dinner Recipes</h2>
+                <h3>Vegetarian</h3>
+                <div class="recipes" id="dinner-recipes-veg"></div>
+                <h3>Non-Vegetarian</h3>
+                <div class="recipes" id="dinner-recipes-nonveg"></div>
+           
+            
+            </section>
+        </div>
+    </main>
+    <aside>
+        <div id="selected-recipes">
+            <h2>Selected Recipes</h2>
+            <ul id="selected-recipes-list"></ul>
+            <p>Total Calories: <span id="total-calories">0</span></p>
+            <button id="clear-button">Clear</button>
+        </div>
+    </aside>
+   
+    <script>
+        function clearCalculator() {
+        // Clear selected recipes list
+        const selectedRecipesList = document.getElementById('selected-recipes-list');
+        selectedRecipesList.innerHTML = '';
+
+        // Reset total calories
+        const totalCalories = document.getElementById('total-calories');
+        totalCalories.textContent = '0';
+    }
+
+    // Attach event listener to clear button
+    document.getElementById('clear-button').addEventListener('click', clearCalculator);
+        // Sample recipe data with images
+       // Sample recipe data with images
+const recipes = {
+    breakfast: {
+        veg: [
+            { name: "Avocado Toast", image: "avocado.jpg", ingredients: ["Avocado", "Whole Wheat Bread", "Tomato", "Salt", "Pepper"], instructions: "Toast bread, spread avocado, add sliced tomato, and season with salt and pepper." },
+            { name: "Greek Yogurt with Berries", image: "yogurt.jpg", ingredients: ["Greek Yogurt", "Berries", "Honey"], instructions: "Top Greek yogurt with fresh berries and drizzle with honey." },
+            { name: "Smoothie Bowl", image: "smoothie.jpg", ingredients: ["Frozen Berries", "Banana", "Spinach", "Almond Milk", "Chia Seeds", "Granola"], instructions: "Blend frozen berries, banana, spinach, and almond milk. Pour into a bowl and top with chia seeds and granola." },
+            // Add more vegetarian breakfast recipes here
+        ],
+        nonveg: [
+            { name: "Scrambled Eggs with Spinach", image: "scrambled (1).jpg", ingredients: ["Eggs", "Spinach", "Salt", "Pepper"], instructions: "Scramble eggs with sautéed spinach. Season with salt and pepper." },
+            { name: "Egg and Cheese Sandwich", image: "eggcheese.jpg", ingredients: ["Eggs", "Cheese", "Whole Wheat Bread"], instructions: "Make an omelette with eggs and cheese. Serve between two slices of whole wheat bread." },
+            { name: "Breakfast Burrito", image: "breakfastburrito.jpg", ingredients: ["Eggs", "Black Beans", "Bell Pepper", "Onion", "Cheese", "Tortilla"], instructions: "Scramble eggs with black beans, bell pepper, and onion. Add cheese and wrap in a tortilla." },
+            // Add more non-vegetarian breakfast recipes here
+        ]
+    },
+    lunch: {
+        veg: [
+            { name: "Quinoa Salad", image: "quinoa-salad.jpg", ingredients: ["Quinoa", "Cucumber", "Cherry Tomatoes", "Red Onion", "Feta Cheese", "Lemon Dressing"], instructions: "Cook quinoa, chop vegetables, and toss with crumbled feta cheese. Serve with lemon dressing." },
+            { name: "Veggie Wrap", image: "veggie.jpg", ingredients: ["Whole Wheat Wrap", "Hummus", "Lettuce", "Tomato", "Cucumber", "Bell Pepper"], instructions: "Spread hummus on a whole wheat wrap, add sliced vegetables, and roll it up." },
+            { name: "Caprese Salad", image: "caprese-salad.jpg", ingredients: ["Tomatoes", "Fresh Mozzarella", "Basil", "Balsamic Glaze"], instructions: "Slice tomatoes and mozzarella. Layer with basil leaves and drizzle with balsamic glaze." },
+            // Add more vegetarian lunch recipes here
+        ],
+        nonveg: [
+            { name: "Grilled Chicken Salad", image: "grilled-chicken-salad.jpg", ingredients: ["Chicken Breast", "Mixed Greens", "Cucumber", "Tomato", "Bell Pepper", "Balsamic Vinaigrette"], instructions: "Grill chicken, chop vegetables, and toss with mixed greens. Serve with balsamic vinaigrette." },
+            { name: "Tuna Salad", image: "tuna-salad.jpg", ingredients: ["Canned Tuna", "Mixed Greens", "Tomato", "Cucumber", "Red Onion", "Olive Oil", "Lemon Juice"], instructions: "Mix canned tuna with chopped vegetables. Dress with olive oil and lemon juice." },
+            { name: "Chicken Caesar Wrap", image: "caesar-wrap1.jpg", ingredients: ["Grilled Chicken", "Romaine Lettuce", "Caesar Dressing", "Parmesan Cheese", "Flour Tortilla"], instructions: "Slice grilled chicken and toss with romaine lettuce, caesar dressing, and parmesan cheese. Wrap in a flour tortilla." },
+            // Add more non-vegetarian lunch recipes here
+        ]
+    },
+    dinner: {
+        veg: [
+            { name: "Vegetable Stir-Fry", image: "vegetable-stir-fry.jpg", ingredients: ["Broccoli", "Bell Pepper", "Carrots", "Snap Peas", "Onion", "Tofu", "Soy Sauce", "Sesame Oil"], instructions: "Stir-fry vegetables and tofu in sesame oil. Add soy sauce for flavoring. Serve over rice or noodles." },
+            { name: "Zucchini Noodles with Pesto", image: "zucchini-noodles-pesto.jpg", ingredients: ["Zucchini", "Pesto Sauce", "Cherry Tomatoes", "Parmesan Cheese"], instructions: "Spiralize zucchini into noodles. Toss with pesto sauce, cherry tomatoes, and grated parmesan cheese." },
+            { name: "Vegetarian Chili", image: "vegetarian-chili.jpg", ingredients: ["Black Beans", "Kidney Beans", "Tomatoes", "Bell Pepper", "Onion", "Chili Powder", "Cumin"], instructions: "Simmer beans, tomatoes, bell pepper, and onion with chili powder and cumin. Serve hot." },
+            // Add more vegetarian dinner recipes here
+        ],
+        nonveg: [
+            { name: "Baked Salmon with Asparagus", image: "baked-salmon-asparagus.jpg", ingredients: ["Salmon Fillet", "Asparagus", "Olive Oil", "Lemon", "Garlic", "Salt", "Pepper"], instructions: "Season salmon with salt, pepper, and garlic. Bake in oven with asparagus until cooked through. Serve with lemon wedges." },
+            { name: "Grilled Steak with Roasted Vegetables", image: "grilled-steak-vegetables1.jpg", ingredients: ["Beef Steak", "Bell Pepper", "Zucchini", "Red Onion", "Olive Oil", "Balsamic Vinegar", "Salt", "Pepper"], instructions: "Marinate steak in olive oil, balsamic vinegar, salt, and pepper. Grill to desired doneness. Serve with roasted vegetables." },
+            { name: "Shrimp Scampi", image: "shrimp-scampi.jpg", ingredients: ["Shrimp", "Linguine", "Butter", "Garlic", "White Wine", "Lemon", "Parsley"], instructions: "Sauté shrimp and garlic in butter. Deglaze with white wine and lemon juice. Toss with cooked linguine and parsley." },
+            // Add more non-vegetarian dinner recipes here
+        ]
+    }
+};
+
+        // Function to display recipes in a section
+        function displayRecipes(sectionId, mealType, recipes) {
+    const section = document.getElementById(sectionId);
+    const recipesContainer = section.querySelector(`#${sectionId}-recipes-${mealType}`);
+
+    recipes.forEach(recipe => {
+        const recipeCard = document.createElement('div');
+        recipeCard.classList.add('recipe-card');
+        recipeCard.innerHTML = `
+            <img src="${recipe.image}" alt="${recipe.name}">
+            <h3>${recipe.name}</h3>
+            <div class="recipe-details">
+                <p><strong>Ingredients:</strong> ${recipe.ingredients.join(", ")}</p>
+                <p><strong>Instructions:</strong> ${recipe.instructions}</p>
+                <p><strong>Calories:</strong> ${calculateCalories(recipe)}</p>
+            </div>
+        `;
+        recipesContainer.appendChild(recipeCard);
+    });
+}
+
+
+        // Display recipes in each section
+        displayRecipes('breakfast', 'veg', recipes.breakfast.veg);
+        displayRecipes('breakfast', 'nonveg', recipes.breakfast.nonveg);
+        displayRecipes('lunch', 'veg', recipes.lunch.veg);
+        displayRecipes('lunch', 'nonveg', recipes.lunch.nonveg);
+        displayRecipes('dinner', 'veg', recipes.dinner.veg);
+        displayRecipes('dinner', 'nonveg', recipes.dinner.nonveg);
+
+        // Function to search recipes
+        function searchRecipes() {
+            const searchInput = document.getElementById('search').value.toLowerCase();
+            const allRecipes = [...recipes.breakfast.veg, ...recipes.breakfast.nonveg, ...recipes.lunch.veg, ...recipes.lunch.nonveg, ...recipes.dinner.veg, ...recipes.dinner.nonveg];
+
+            allRecipes.forEach(recipe => {
+                const recipeCard = document.querySelector(`.recipe-card img[alt="${recipe.name}"]`).parentNode;
+                if (recipe.name.toLowerCase().includes(searchInput)) {
+                    recipeCard.style.display = 'block';
+                } else {
+                    recipeCard.style.display = 'none';
+                }
+            });
+        }
+        let selectedRecipes = [];
+        let totalCalories = 0;
+
+    
+
+       
+
+        // Event listener to add recipes when clicked
+        document.querySelectorAll('.recipe-card').forEach(card => {
+            card.addEventListener('click', () => {
+                const recipeName = card.querySelector('h3').textContent;
+                const mealType = card.closest('section').id;
+                const mealCategory = card.parentNode.id.split('-')[2];
+                const recipe = recipes[mealType][mealCategory].find(r => r.name === recipeName);
+                addRecipe(recipe);
+            });
+        });
+        function addSelectedRecipe(recipe) {
+            const selectedRecipesList = document.getElementById('selected-recipes-list');
+            const listItem = document.createElement('li');
+            listItem.textContent = recipe.name;
+            selectedRecipesList.appendChild(listItem);
+
+            // Calculate and update total calories
+            const totalCalories = document.getElementById('total-calories');
+            const currentTotalCalories = parseInt(totalCalories.textContent);
+            const recipeCalories = calculateCalories(recipe);
+            totalCalories.textContent = currentTotalCalories + recipeCalories;
+        }
+
+        // Function to calculate calories for a recipe
+        function calculateCalories(recipe) {
+    // Sample calculation: 100 calories per ingredient
+    return recipe.ingredients.length * 100;
+}
+
+        // Event listener to add recipes when clicked
+        document.querySelectorAll('.recipe-card').forEach(card => {
+            card.addEventListener('click', () => {
+                const recipeName = card.querySelector('h3').textContent;
+                const mealType = card.closest('section').id;
+                const mealCategory = card.parentNode.id.split('-')[2];
+                const recipe = recipes[mealType][mealCategory].find(r => r.name === recipeName);
+                addSelectedRecipe(recipe);
+            });
+        });
+        // Function to search recipes
+function searchRecipes() {
+    const searchInput = document.getElementById('search').value.trim().toLowerCase();
+    const allRecipes = document.querySelectorAll('.recipe-card');
+
+    allRecipes.forEach(recipeCard => {
+        const recipeName = recipeCard.querySelector('h3').textContent.toLowerCase();
+        if (recipeName.includes(searchInput)) {
+            recipeCard.style.display = 'block';
+        } else {
+            recipeCard.style.display = 'none';
+        }
+    });
+}
+
+    </script>
+</body>
+</html>

@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Overview</title>
+    <style>
+       body {
+            font-family: "Roboto", sans-serif;
+            margin: 0;
+            padding: 0;
+            /* Gradient background */
+            background: linear-gradient(120deg, #d7e8ca, #fdfdfd);
+        }
+
+        header {
+            position: relative;
+            color: #ffffff;
+            /* Text color */
+            padding: 0px 0px;
+            /* Increase padding for more space */
+            text-align: center;
+        }
+
+
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            overflow: hidden;
+            background-color: #214203;
+            position: fixed;
+            top: 0;
+            width: 100%;
+            z-index: 1000;
+            /* Ensure nav is above other elements */
+        }
+
+        nav a {
+            float: left;
+            display: block;
+            color: #fff;
+            text-align: center;
+            padding: 14px 20px;
+            text-decoration: none;
+        }
+        nav a:hover{
+            background-color:#ff6a13;
+        }
+
+        .dropdown {
+            float: left;
+            overflow: hidden;
+        }
+
+        .dropdown .dropbtn {
+            font-size: 16px;
+            border: none;
+            outline: none;
+            color: rgb(255, 255, 255);
+            padding: 14px 16px;
+            background-color: inherit;
+            font-family: inherit;
+            margin: 0;
+        }
+        .dropdown:hover .dropbtn {
+            background-color:#ff6a13;
+        }
+
+        .dropdown-content {
+            cursor: pointer;
+            display: none;
+            position: fixed;
+            background-color: #e4ffd0;
+            min-width: 160px;
+            box-shadow: 0px 8px 16px 0px rgba(0, 0, 0, 0.2);
+            /* z-index: 1; */
+            /* Increase z-index value */
+        }
+
+        .dropdown-content a {
+            float: none;
+            color: black;
+            padding: 12px 16px;
+            text-decoration: none;
+            display: block;
+            text-align: left;
+        }
+
+        .dropdown-content a:hover {
+            background-color: #ff6a13;
+        }
+
+        .dropdown:hover .dropdown-content {
+            display: block;
+        }
+
+        .content {
+    padding: 20px;
+    margin-top: 120px; /* Increase the margin-top value to create more space between the navigation bar and content */
+    font-family: "Roboto", sans-serif; /* Apply Roboto font to all text in the content */
+}
+
+.content p,
+.content b,
+.content ul,
+.content ul li {
+    font-size: 16px; /* Set the font size */
+    line-height: 1.6; /* Set the line height */
+}
+
+.content p {
+    text-align: justify; /* Align paragraphs */
+}
+
+.content b {
+    font-weight: bold; /* Apply bold font weight to <b> elements */
+}
+
+.content ul {
+    list-style-type: disc; /* Use disc bullets for unordered lists */
+    padding-left: 20px; /* Add left padding to the lists */
+}
+
+.content ul li {
+    margin-bottom: 10px; /* Add bottom margin to list items */
+    font-size: 16px; /* Set the font size */
+}
+footer {
+    background-color: #214203;
+    color: #fff;
+    text-align: center;
+    padding: 10px 0;
+    width: 100%;
+    /* Remove fixed position from footer */
+    font-family: "Roboto", sans-serif; /* Apply Roboto font to footer text */
+}
+    </style>
+</head>
+<body>
+    <header>
+        <nav>
+            <div class="item-center">
+                <a href="Obese_Care.png"><img width="50" src="./Obese_Care.png" alt="Website Icon" /></a>
+                <a href="Home_page (1).htm">Home</a>
+                <a href="contact form.html">Contact
+                    Us</a>
+                <a href="about us.html">About Us</a>
+                <div class="dropdown">
+                    <button class="dropbtn">
+                        Overview
+                        <i class="fa fa-caret-down"></i>
+                    </button>
+                    <div class="dropdown-content">
+                        <a href="overview.html">All about Obesity</a>
+                        <a href="Symptoms.html">Symptoms</a>
+                        <a href="Causes.html">Causes</a>
+                        <a href="diagnosis.html">Diagnosis & tests</a>
+                        <a href="management.html">Managment & Treatment</a>
+                        <a href="prevention.html">Prevention</a>
+                    </div>
+                </div>
+                <div class="dropdown">
+                    <button class="dropbtn">
+                        Services
+                        <i class="fa fa-caret-down"></i>
+                    </button>
+                    <div class="dropdown-content">
+                        <a href="Plans.html">Treatment plans</a>
+                        <a href="recipies.htm">Recipes</a>
+                        <a href="Exercises.html">Exercises</a>
+                        <a href="Untitled-2.html">Body Composition</a>
+                        <a href="bmi page.html">BMI calculator</a>
+                        <a href="Testimonials.html">Testimonials</a>
+                        <a href="Medication.html">Medication</a>
+                    </div>
+                </div>
+                <div class="dropdown">
+                    <button class="dropbtn">
+                        More
+                        <i class="fa fa-caret-down"></i>
+                    </button>
+                    <div class="dropdown-content">
+                        <a href="services.html">Personal Plans</a>
+                        <a href="FAQ.html">FAQ</a>
+                        <a href="Untitled-1.html">Our Approach</a>
+                        <a href="terms&privacy.html">Terms&Privacy</a>
+                        </div>
+        </nav>
+    </header>
+    <section class="content">
+        <div>
+            <b>What is Obesity?</b>
+            <p>
+                Obesity is a complex, chronic disease with several causes that lead to excessive body fat and sometimes, poor health. Body fat itself is not a disease, of course. But when your body has too much extra fat, it can change the way it functions. These changes are progressive, can worsen over time, and they can lead to adverse health effects.
+                The good news is that you can improve your health risks by losing some of your excess body fat. Even small changes in weight can have a big impact on your health. Not every weight loss method works for everyone. Most people have tried to lose weight more than once. And keeping the weight off is just as important as losing it in the first place.
+            </p>
+            <br>
+            <b>Is obesity defined by your weight?</b>
+            <p>The Body Mass Index (BMI) is a regularly used tool by healthcare providers to classify obesity in the general population. Average body weight and average body height are compared using the BMI. In general, medical professionals consider someone to be obese if their BMI is 30 or greater. Even with its drawbacks, BMI is a readily quantifiable measure that can help warn you of the health dangers associated with obesity.</p>
+            <p>Limitations include people who are bodybuilders or athletes, who may have lower body fat percentages but have higher muscle mass and BMI scores. It is also feasible to be obese while maintaining a "normal" weight. You could be at the same risk for health problems as someone with a higher BMI if your body weight is average but your body fat percentage is high. Healthcare professionals have also noted variations among ethnic groups in the amount of excess weight that an individual can bear before it compromises their health. People of Asian heritage, for instance, are more likely to be at reduced risk of health problems than Black people, who are more likely to be at higher risk.</p>
+            <p>Waist circumference measurements are another method of evaluating obesity. There is statistical evidence that those with higher waist circumference are more susceptible to diseases associated with obesity. If your birth assignment is female (waist measurement greater than 35 inches) or male (waist measurement greater than 40 inches), you run a serious risk.</p>
+            <br>
+            <b>Types of Obesity:</b>
+            <p>There are three general classes of obesity that healthcare providers use to evaluate what treatments may work best for each person. They include:<br>
+            <ul>
+                <li>Class I obesity: BMI 30-35 kg/m².</li><br>
+                <li>Class II obesity: BMI 35-40 kg/m².</li><br>
+                <li>Class III obesity: BMI 40+ kg/m².</li><br>
+            </ul>
+        </div>
+    </section>
+    <footer>
+        <p>&copy; 2024 Weight Management</p>
+    </footer>
+</body>
+</html>

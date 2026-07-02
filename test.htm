@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Home Page</title>
+    <style>
+        /* Your CSS styles here */
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+        }
+        header {
+            position: relative;
+            color: #ffffff; /* Text color */
+            padding: 0px 0px; /* Increase padding for more space */
+            text-align: center;
+        }
+        header .slideshow {
+            max-width: 100%; /* Adjust the maximum width as needed */
+            height: 600px; /* Set the height of the slideshow */
+            margin: 0 auto; /* Center the slideshow horizontally */
+            overflow: hidden;
+            position: relative;
+        }
+        header .slideshow img {
+            width: 100%;
+            height: auto;
+            display: none;
+        }
+        header .slideshow img.active {
+            display: block;
+        }
+        nav {
+            overflow: hidden;
+            background-color: #214203;
+            position: fixed;
+            top: 0;
+            width: 100%;
+            z-index: 1000; /* Ensure nav is above other elements */
+        }
+        nav a {
+            float: left;
+            display: block;
+            color: #fff;
+            text-align: center;
+            padding: 14px 20px;
+            text-decoration: none;
+        }
+        .dropdown {
+            float: left;
+            overflow: hidden;
+        }
+        .dropdown .dropbtn {
+            font-size: 16px;
+            border: none;
+            outline: none;
+            color: #fff;
+            padding: 14px 20px;
+            background-color: inherit;
+            font-family: Arial, sans-serif;
+            margin: 0;
+        }
+        nav a:hover, .dropdown:hover .dropbtn {
+            background-color: #3e8e41;
+        }
+        .dropdown-content {
+            display: none;
+            position: absolute;
+            background-color: #214203;
+            min-width: 700px; /* Adjust as needed */
+            z-index: 1;
+        }
+        .dropdown-content a {
+            float: none;
+            color: #fff;
+            padding: 12px 16px;
+            text-decoration: none;
+            display: block;
+            text-align: left;
+        }
+        .dropdown-content a:hover {
+            background-color: #3e8e41;
+        }
+        .dropdown:hover .dropdown-content {
+            display: block;
+        }
+        section {
+            padding: 0px;
+            position: relative;
+            margin-top: 200px; /* Adjust to place slideshow below navigation */
+            padding-bottom: 20px; /* Add padding to bottom for visual balance */
+        }
+        section .overlay-text {
+            position: absolute;
+            top: 50%;
+            right: 0px; /* Adjust as needed */
+            transform: translateY(-50%);
+            color: #ffffff; /* Text color */
+            text-align: right;
+        }
+        footer {
+            background-color: #214203;
+            color: #fff;
+            text-align: center;
+            padding: 10px 0;
+            position: fixed;
+            width: 100%;
+            bottom: 0;
+        }
+        .quiz-container {
+            max-width: 600px; /* Adjust the maximum width as needed */
+            margin: 100px auto; /* Center the quiz horizontally and adjust the top margin */
+            padding: 20px; /* Add padding to the quiz */
+            background-color: #e6f2cf; /* Quiz background color */
+            border-radius: 10px; /* Rounded corners for the quiz */
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1); /* Box shadow for the quiz */
+            position: relative; /* Ensure positioning is relative */
+            z-index: 1001; /* Ensure the quiz box is positioned above other elements */
+        }
+        .quiz-container button {
+            margin-top: 10px;
+            padding: 10px 20px;
+            background-color: #214203;
+            color: #fff;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+        .quiz-container button:hover {
+            background-color: #3e8e41;
+        }
+        .quiz-container button:focus {
+            outline: none;
+        }
+        .quiz-container button.selected {
+            background-color: #3e8e41;
+        }
+        .quiz-container button.selected:hover {
+            background-color: #3e8e41;
+        }
+        /* Chatbot styles */
+        #chat-container {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            width: 300px;
+            background-color: #fff;
+            border-radius: 10px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+            display: block; /* Changed from display: none; */
+        }
+        #chat-header {
+            background-color: #0066cc;
+            color: #fff;
+            padding: 10px;
+            border-top-left-radius: 10px;
+            border-top-right-radius: 10px;
+            cursor: pointer;
+        }
+        #chat-body {
+            padding: 10px;
+            max-height: 200px;
+            overflow-y: auto;
+        }
+        .chat-message {
+            margin-bottom: 10px;
+            padding: 5px;
+            border-radius: 5px;
+        }
+        .user-message {
+            background-color: #d4d4d4;
+            text-align: right;
+        }
+        .bot-message {
+            background-color: #e0e0e0;
+        }
+        #chat-input {
+            width: calc(100% - 70px);
+            padding: 5px;
+            margin-right: 5px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+        }
+        #chat-submit {
+            width: 60px;
+            padding: 6px;
+            border: none;
+            border-radius: 5px;
+            background-color: #0066cc;
+            color: #fff;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="slideshow">
+            <img class="active" src="_con.jpg" alt="Slide 1">
+            <!-- Add more images as needed -->
+        </div>
+        <h1>Welcome to Our Website</h1>
+    </header>
+    <nav>
+        <div class="dropdown">
+            <a href="#" class="dropbtn">Home</a>
+            <div class="dropdown-content">
+                <a href="#">Submenu 1</a>
+                <a href="#">Submenu 2</a>
+                <a href="#">Submenu 3</a>
+            </div>
+        </div>
+        <!-- Add more navigation items as needed -->
+    </nav>
+
+    <div style="text-align: center; padding: 20px;">
+        <p><b style= "color: rgb(45, 66, 50);font-size: 25px; font-style: italic;">Welcome to (name of website), your all-in-one solution for managing obesity. Access personalized meal plans, tailored exercise routines, and advanced tracking tools to achieve your weight loss goals effectively. Explore nutritious recipes, diverse workouts, and track your progress seamlessly. Join us today and take control of your weight management journey for a healthier, happier you!</b></p>
+        <p style="color: rgb(98, 210, 54);font-size: 20px;">Take the below quiz to understand the assessment of your current habits</p>
+    </div>
+
+    <div class="quiz-container" id="quiz-container">
+        <h2 id="question"></h2>
+        <div id="options"></div>
+        <button id="previous" onclick="prevQuestion()">Previous</button>
+        <button id="next" onclick="nextQuestion()">Next</button>
+        <button id="submit" onclick="submit()">Submit</button>
+        <div id="score-container"></div>
+    </div>
+
+    <footer>
+        <p>&copy; 2024 Our Company. All rights reserved.</p>
+    </footer>
+
+    <!-- Chatbot container -->
+    <div id="chat-container">
+        <div id="chat-header" onclick="toggleChat()">Chatbot</div>
+        <div id="chat-body"></div>
+        <input type="text" id="chat-input" placeholder="Type your message...">
+        <button id="chat-submit" onclick="sendMessage()">Send</button>
+    </div>
+
+    <script>
+        // JavaScript code for the quiz
+        var currentQuestion = 0; // Keep track of the current question
+        var userAnswers = []; // Array to store user's answers
+
+        // Define the function to display the current question
+        function displayQuestion() {
+            var questionContainer = document.getElementById('question');
+            var optionsContainer = document.getElementById('options');
+            var question = questions[currentQuestion];
+
+            questionContainer.textContent = question.question;
+
+            // Clear previous options
+            optionsContainer.innerHTML = '';
+
+            // Add options
+            question.options.forEach(function (option, index) {
+                var button = document.createElement('button');
+                button.textContent = option;
+                button.onclick = function () {
+                    selectOption(index);
+                };
+                optionsContainer.appendChild(button);
+            });
+        }
+
+        // Define the function to go to the previous question
+        function prevQuestion() {
+            if (currentQuestion > 0) {
+                currentQuestion--;
+                displayQuestion();
+            }
+        }
+
+        // Define the function to go to the next question
+        function nextQuestion() {
+            if (currentQuestion < questions.length - 1) {
+                currentQuestion++;
+                displayQuestion();
+            }
+        }
+
+        // Define the function to handle when an option is selected
+        function selectOption(index) {
+            var options = document.querySelectorAll('#options button');
+            options.forEach(function (option, i) {
+                option.classList.remove('selected');
+                if (i === index) {
+                    option.classList.add('selected');
+                    userAnswers[currentQuestion] = index; // Store the selected option
+                }
+            });
+        }
+
+        // Define the function to handle when the user submits the quiz
+        function submit() {
+            var scoreContainer = document.getElementById('score-container');
+            var totalScore = 0;
+
+            // Analyze user answers and calculate total score
+            userAnswers.forEach(function (answer, index) {
+                var question = questions[index];
+                var selectedOption = question.options[answer];
+
+                // Add logic to analyze user responses and calculate score
+                if (index === 0) {
+                    if (selectedOption === 'Poor') {
+                        totalScore += 1;
+                    } else if (selectedOption === 'Fair') {
+                        totalScore += 2;
+                    } else if (selectedOption === 'Good') {
+                        totalScore += 3;
+                    } else if (selectedOption === 'Excellent') {
+                        totalScore += 4;
+                    }
+                } else if (index === 1) {
+                    // Add similar logic for other questions
+                }
+            });
+
+            // Display message based on total score
+            var message;
+            if (totalScore >= 10) {
+                message = "You're doing great! Keep up the good work!";
+            } else if (totalScore >= 6) {
+                message = "You're on the right track, but there's room for improvement.";
+            } else {
+                message = "It seems like there's some room for improvement. Let's work on that!";
+            }
+            scoreContainer.innerHTML = '<p>' + message + '</p>';
+        }
+
+        // Sample quiz questions
+        var questions = [
+            {
+                question: 'How would you rate your current diet?',
+                options: ['Poor', 'Fair', 'Good', 'Excellent'],
+                answer: -1 // Index of the correct answer
+            },
+            {
+                question: 'How often do you engage in physical exercise?',
+                options: ['Rarely or never', '1-2 times per week', '3-5 times per week', 'Daily'],
+                answer: -1 // Index of the correct answer
+            },
+            {
+                question: 'How would you rate the quality of your sleep?',
+                options: ['Poor', 'Fair', 'Good', 'Excellent'],
+                answer: -1 // Index of the correct answer
+            },
+            {
+                question: 'How would you rate your stress levels?',
+                options: ['High', 'Moderate', 'Low', 'Very low'],
+                answer: -1 // Index of the correct answer
+            },
+            {
+                question: 'Do you have any existing health conditions related to weight management (e.g., diabetes, hypertension)?',
+                options: ['Yes', 'No'],
+                answer: -1 // Index of the correct answer
+            }
+            // Add more questions as needed
+        ];
+
+        // Display the first question when the page loads
+        displayQuestion();
+
+        // JavaScript code for the chatbot
+        var chatContainer = document.getElementById("chat-container");
+        var chatInput = document.getElementById("chat-input");
+        var chatBody = document.getElementById("chat-body");
+
+        // Toggle chatbot visibility
+        function toggleChat() {
+            chatContainer.style.display = chatContainer.style.display === "none" ? "block" : "none";
+        }
+
+        // Send message to the chat
+        function sendMessage() {
+            var userMessage = chatInput.value;
+            if (userMessage.trim() === "") return;
+            appendMessage(userMessage, true);
+            chatInput.value = "";
+            // Implement logic to handle user message and generate bot response
+            var botResponse = generateBotResponse(userMessage);
+            setTimeout(function () {
+                appendMessage(botResponse, false);
+            }, 1000);
+        }
+
+        // Append message to the chat
+        function appendMessage(message, isUser) {
+            var messageElement = document.createElement("div");
+            messageElement.textContent = message;
+            messageElement.classList.add("chat-message");
+            if (isUser) {
+                messageElement.classList.add("user-message");
+            } else {
+                messageElement.classList.add("bot-message");
+            }
+            chatBody.appendChild(messageElement);
+            chatBody.scrollTop = chatBody.scrollHeight;
+        }
+
+        // Generate bot response (dummy logic for demonstration)
+        // Generate bot response
+function generateBotResponse(userMessage) {
+    // Convert the user message to lowercase for easier comparison
+    var lowercaseMessage = userMessage.toLowerCase();
+    
+    // Define weight management-related bot responses based on user input
+    var botResponses = {
+        "hello": "Hello! How can I assist you today?",
+        "how are you": "I'm just a bot, but I'm here to help you!",
+        "thank you": "You're welcome!",
+        "bye": "Goodbye! Feel free to reach out if you need anything else.",
+        "diet": "Maintaining a healthy diet is crucial for weight management. Consider incorporating more fruits, vegetables, and whole grains into your meals.",
+        "exercise": "Regular physical exercise is essential for weight management. Aim for at least 30 minutes of moderate-intensity exercise most days of the week.",
+        "sleep": "Adequate sleep is important for weight management. Aim for 7-9 hours of quality sleep each night to support your overall health.",
+        "stress": "Managing stress is key to successful weight management. Consider practicing relaxation techniques such as meditation, yoga, or deep breathing exercises.",
+        "health conditions": "If you have existing health conditions related to weight management, it's important to work closely with your healthcare provider to develop a comprehensive plan to manage your health.",
+        "meal plan": "Creating a personalized meal plan can help you achieve your weight management goals. Consider consulting with a registered dietitian for expert guidance.",
+        "exercise routine": "Developing a tailored exercise routine that includes a mix of cardiovascular exercise, strength training, and flexibility exercises can support your weight management efforts."
+    };
+
+    // Check if the bot has a predefined response for the user's message
+    for (var key in botResponses) {
+        if (lowercaseMessage.includes(key)) {
+            return botResponses[key];
+        }
+    }
+
+    // If no predefined response, return a default message
+    return "I'm sorry, I didn't understand that. Can you please rephrase?";
+}
+
+    </script>
+
+</body>
+</html>

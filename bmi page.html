@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Weight Loss Recipes</title>
+    <style>
+        /* CSS styles for improved layout */
+        body {
+            font-family: "Roboto", sans-serif;
+            margin: 0;
+            padding: 0;
+            /* Gradient background */
+            background: linear-gradient(120deg, #d7e8ca, #fdfdfd);
+        }
+
+        header {
+            position: relative;
+            color: #ffffff;
+            /* Text color */
+            padding: 0px 0px;
+            /* Increase padding for more space */
+            text-align: center;
+        }
+
+
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            overflow: hidden;
+            background-color: #214203;
+            position: fixed;
+            top: 0;
+            width: 100%;
+            z-index: 1000;
+            /* Ensure nav is above other elements */
+        }
+
+        nav a {
+            float: left;
+            display: block;
+            color: #fff;
+            text-align: center;
+            padding: 14px 20px;
+            text-decoration: none;
+        }
+        nav a:hover{
+            background-color:#ff6a13;
+        }
+
+        .dropdown {
+            float: left;
+            overflow: hidden;
+        }
+
+        .dropdown .dropbtn {
+            font-size: 16px;
+            border: none;
+            outline: none;
+            color: rgb(255, 255, 255);
+            padding: 14px 16px;
+            background-color: inherit;
+            font-family: inherit;
+            margin: 0;
+        }
+        .dropdown:hover .dropbtn {
+            background-color:#ff6a13;
+        }
+
+        .dropdown-content {
+            cursor: pointer;
+            display: none;
+            position: fixed;
+            background-color: #e4ffd0;
+            min-width: 160px;
+            box-shadow: 0px 8px 16px 0px rgba(0, 0, 0, 0.2);
+            /* z-index: 1; */
+            /* Increase z-index value */
+        }
+
+        .dropdown-content a {
+            float: none;
+            color: black;
+            padding: 12px 16px;
+            text-decoration: none;
+            display: block;
+            text-align: left;
+        }
+
+        .dropdown-content a:hover {
+            background-color: #ff6a13;
+        }
+
+        .dropdown:hover .dropdown-content {
+            display: block;
+        }
+
+        .container {
+            margin: 20px auto;
+            padding: 20px;
+            background-color: #fff;
+            border-radius: 10px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+            max-width: 500px;
+        }
+
+        h1, h2 {
+            text-align: center;
+            color: #333;
+        }
+
+        form {
+            margin-top: 30px;
+            text-align: center;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 5px;
+            color: #555;
+        }
+
+        input[type="number"] {
+            width: 100%;
+            padding: 10px;
+            font-size: 16px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            box-sizing: border-box;
+            margin-bottom: 10px;
+        }
+
+        .btn-calculate {
+            width: 100%;
+            padding: 10px;
+            background-color: #4CAF50;
+            color: white;
+            border: none;
+            font-size: 18px;
+            cursor: pointer;
+            margin-top: 20px;
+            border-radius: 5px;
+            transition: background-color 0.3s;
+        }
+
+        .btn-calculate:hover {
+            background-color: #45a049;
+        }
+
+        .error {
+            color: red;
+            margin-top: 5px;
+            text-align: center;
+        }
+
+        #result {
+            margin-top: 20px;
+            padding: 20px;
+            background-color: #f2f2f2;
+            font-size: 18px;
+            text-align: center;
+            border-radius: 5px;
+            display: none;
+        }
+
+        #piechart {
+            margin-top: 20px;
+            border-radius: 5px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+            background-color: #fff;
+        }
+
+        .bmi-info {
+            margin-top: 20px;
+            padding: 20px;
+            background-color: #fff;
+            border-radius: 5px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .bmi-table-container {
+            text-align: center;
+        }
+
+        .bmi-table img {
+            max-width: 100%;
+            height: auto;
+            border-radius: 5px;
+            margin-top: 20px;
+        }
+    </style>
+</head>
+<header>
+    <h1>BMI Calculator</h1>
+    <nav>
+        <div class="item-center">
+            <a href="Obese_Care.png"><img width="50" src="./Obese_Care.png" alt="Website Icon" /></a>
+            <a href="Home_page (1).htm">Home</a>
+            <a href="contact form.html">Contact
+                Us</a>
+            <a href="about us.html">About Us</a>
+            <div class="dropdown">
+                <button class="dropbtn">
+                    Overview
+                    <i class="fa fa-caret-down"></i>
+                </button>
+                <div class="dropdown-content">
+                    <a href="overview.html">All about Obesity</a>
+                    <a href="Symptoms.html">Symptoms</a>
+                    <a href="Causes.html">Causes</a>
+                    <a href="diagnosis.html">Diagnosis & tests</a>
+                    <a href="management.html">Managment & Treatment</a>
+                    <a href="prevention.html">Prevention</a>
+                </div>
+            </div>
+            <div class="dropdown">
+                <button class="dropbtn">
+                    Services
+                    <i class="fa fa-caret-down"></i>
+                </button>
+                <div class="dropdown-content">
+                    <a href="Plans.html">Treatment plans</a>
+                    <a href="recipies.htm">Recipes</a>
+                    <a href="Exercises.html">Exercises</a>
+                    <a href="Untitled-2.html">Body Composition</a>
+                    <a href="bmi page.html">BMI calculator</a>
+                    <a href="Testimonials.html">Testimonials</a>
+                    <a href="Medication.html">Medication</a>
+                </div>
+            </div>
+            <div class="dropdown">
+                <button class="dropbtn">
+                    More
+                    <i class="fa fa-caret-down"></i>
+                </button>
+                <div class="dropdown-content">
+                    <a href="services.html">Personal Plans</a>
+                    <a href="FAQ.html">FAQ</a>
+                    <a href="Untitled-1.html">Our Approach</a>
+                    <a href="terms&privacy.html">Terms&Privacy</a>
+                    </div>
+    </nav>
+</header>
+<body>
+    <div class="container">
+        <h1>BMI Calculator</h1>
+        <form>
+            <label for="weight">Weight (kg):</label>
+            <input type="number" id="weight" name="weight" placeholder="Enter weight" required>
+            <label for="height">Height (cm):</label>
+            <input type="number" id="height" name="height" placeholder="Enter height" required>
+            <button type="button" class="btn-calculate" onclick="calculateBMI()">Calculate BMI</button>
+        </form>
+        <span class="error" id="weightError"></span>
+        <div id="result"></div>
+        <div id="piechart"></div>
+    </div>
+
+    <div class="bmi-info">
+        <h2>BMI Introduction</h2>
+        <p>BMI is a measurement of a person's leanness or corpulence based on their height and weight, and is intended to quantify tissue mass. It is widely used as a general indicator of whether a person has a healthy body weight for their height. Specifically, the value obtained from the calculation of BMI is used to categorize whether a person is underweight, normal weight, overweight, or obese depending on what range the value falls between. 
+        These ranges of BMI vary based on factors such as region and age, and are sometimes further divided into subcategories such as severely underweight or very severely obese. Being overweight or underweight can have significant health effects, so while BMI is an imperfect measure of healthy body weight, it is a useful indicator of whether any additional testing or action is required. 
+        Refer to the table below to see the different categories based on BMI that are used by the calculator.</p>
+    </div>
+
+    <div class="bmi-table-container">
+        <div class="bmi-table">
+            <h2>BMI Table for Adults</h2>
+            <img src="Screenshot 2024-05-11 172309.png" alt="BMI Table">
+        </div>
+    </div>
+
+    <script type="text/javascript" src="https://www.gstatic.com/charts/loader.js"></script>
+    <script type="text/javascript">
+        // Load google charts
+        google.charts.load('current', {'packages':['corechart']});
+        google.charts.setOnLoadCallback(drawChart);
+
+        // Draw the chart and set the chart values
+        function drawChart() {
+            var data = google.visualization.arrayToDataTable([
+                ['Type', 'BMI'],
+                ['Normal', 6],
+                ['Overweight', 22],
+                ['Grade I Obesity', 31],
+                ['Grade II Obesity', 24],
+                ['Grade III Obesity', 17]
+            ]);
+
+            // Optional; add a title and set the width and height of the chart
+            var options = {'title':'BMI Distribution', 'width': '100%', 'height': 400};
+
+            // Display the chart inside the <div> element with id="piechart"
+            var chart = new google.visualization.PieChart(document.getElementById('piechart'));
+            chart.draw(data, options);
+        }
+        function calculateBMI() {
+            var weight = parseFloat(document.getElementById("weight").value);
+            var height = parseFloat(document.getElementById("height").value);
+
+            if (isNaN(weight) || isNaN(height) || weight <= 0 || height <= 0) {
+                document.getElementById("result").innerHTML = "";
+                document.getElementById("weightError").textContent = "Please enter valid weight and height.";
+                return;
+            }
+
+            document.getElementById("weightError").textContent = "";
+
+            var bmi = round(weight / ((height / 100) * (height / 100)), 2);
+            document.getElementById("result").innerHTML = "Your BMI is: " + bmi;
+
+            document.getElementById("result").style.display = "block";
+        }
+
+        function round(value, decimals) {
+            return Number(Math.round(value + 'e' + decimals) + 'e-' + decimals);
+        }
+    </script>
+</body>
+</html>

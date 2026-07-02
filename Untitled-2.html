@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Weight Loss Recipes</title>
+    <style>
+        /* CSS styles for improved layout */
+        body {
+            font-family: "Roboto", sans-serif;
+            margin: 0;
+            padding: 0;
+            /* Gradient background */
+            background: linear-gradient(120deg, #d7e8ca, #fdfdfd);
+        }
+
+        header {
+            position: relative;
+            color: #ffffff;
+            /* Text color */
+            padding: 0px 0px;
+            /* Increase padding for more space */
+            text-align: center;
+        }
+
+        header .slideshow {
+            max-width: 100%;
+            /* Adjust the maximum width as needed */
+            height: 900px;
+            /* Set the height of the slideshow */
+            margin: 0 auto;
+            /* Center the slideshow horizontally */
+            overflow: hidden;
+            position: relative;
+        }
+
+        header .slideshow img {
+            width: 100%;
+            height: auto;
+            display: none;
+        }
+
+        header .slideshow img.active {
+            display: block;
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            overflow: hidden;
+            background-color: #214203;
+            position: fixed;
+            top: 0;
+            width: 100%;
+            z-index: 1000;
+            /* Ensure nav is above other elements */
+        }
+
+        nav a {
+            float: left;
+            display: block;
+            color: #fff;
+            text-align: center;
+            padding: 14px 20px;
+            text-decoration: none;
+        }
+        nav a:hover{
+            background-color:#ff6a13;
+        }
+
+        .dropdown {
+            float: left;
+            overflow: hidden;
+        }
+
+        .dropdown .dropbtn {
+            font-size: 16px;
+            border: none;
+            outline: none;
+            color: rgb(255, 255, 255);
+            padding: 14px 16px;
+            background-color: inherit;
+            font-family: inherit;
+            margin: 0;
+        }
+
+        .dropdown:hover .dropbtn {
+            background-color:#ff6a13;
+        }
+
+        .dropdown-content {
+            cursor: pointer;
+            display: none;
+            position: fixed;
+            background-color: #e4ffd0;
+            min-width: 160px;
+            box-shadow: 0px 8px 16px 0px rgba(0, 0, 0, 0.2);
+            /* z-index: 1; */
+            /* Increase z-index value */
+        }
+
+        .dropdown-content a {
+            float: none;
+            color: black;
+            padding: 12px 16px;
+            text-decoration: none;
+            display: block;
+            text-align: left;
+        }
+
+        .dropdown-content a:hover {
+            background-color: #ff6a13;
+        }
+
+        .dropdown:hover .dropdown-content {
+            display: block;
+        }
+        h1 {
+            margin-top: 20px;
+        }
+        #body-image {
+            max-width: 100%;
+            height: auto;
+            margin: 20px auto; /* Set top and bottom margin to 20px and horizontally center the image */
+            display: block; /* Ensure the image is displayed as a block element */
+        }
+
+        .body-part-info {
+            display: none;
+            margin-top: 10px;
+        }
+        .modal {
+            display: none; /* Hidden by default */
+            position: fixed; /* Stay in place */
+            z-index: 1; /* Sit on top */
+            left: 0;
+            top: 0;
+            width: 100%; /* Full width */
+            height: 100%; /* Full height */
+            overflow: auto; /* Enable scroll if needed */
+            background-color: rgb(0,0,0); /* Fallback color */
+            background-color: rgba(0,0,0,0.4); /* Black w/ opacity */
+        }
+
+        /* Modal Content/Box */
+        .modal-content {
+            background-color: #fefefe;
+            margin: 15% auto; /* 15% from the top and centered */
+            padding: 20px;
+            border: 1px solid #888;
+            width: 80%; /* Could be more or less, depending on screen size */
+        }
+
+        /* Close Button */
+        .close {
+            color: #aaa;
+            float: right;
+            font-size: 28px;
+            font-weight: bold;
+        }
+
+        .close:hover,
+        .close:focus {
+            color: black;
+            text-decoration: none;
+            cursor: pointer;
+        }
+        
+    </style>
+</head>
+<body>
+    <header>
+        <h1>Body COmposition</h1>
+       <nav><div class="item-center">
+        <a href="Obese_Care.png"><img width="50" src="./Obese_Care.png" alt="Website Icon" /></a>
+        <a href="Home_page (1).htm">Home</a>
+        <a href="contact form.html">Contact
+            Us</a>
+        <a href="about us.html">About Us</a>
+        <div class="dropdown">
+            <button class="dropbtn">
+                Overview
+                <i class="fa fa-caret-down"></i>
+            </button>
+            <div class="dropdown-content">
+                <a href="overview.html">All about Obesity</a>
+                <a href="Symptoms.html">Symptoms</a>
+                <a href="Causes.html">Causes</a>
+                <a href="diagnosis.html">Diagnosis & tests</a>
+                <a href="management.html">Managment & Treatment</a>
+                <a href="prevention.html">Prevention</a>
+            </div>
+        </div>
+        <div class="dropdown">
+            <button class="dropbtn">
+                Services
+                <i class="fa fa-caret-down"></i>
+            </button>
+            <div class="dropdown-content">
+                <a href="Plans.html">Treatment plans</a>
+                <a href="recipies.htm">Recipes</a>
+                <a href="Exercises.html">Exercises</a>
+                <a href="Untitled-2.html">Body Composition</a>
+                <a href="bmi page.html">BMI calculator</a>
+                <a href="Testimonials.html">Testimonials</a>
+                <a href="Medication.html">Medication</a>
+            </div>
+        </div>
+        <div class="dropdown">
+            <button class="dropbtn">
+                More
+                <i class="fa fa-caret-down"></i>
+            </button>
+            <div class="dropdown-content">
+                <a href="services.html">Personal Plans</a>
+                <a href="FAQ.html">FAQ</a>
+                <a href="Untitled-1.html">Our Approach</a>
+                <a href="terms&privacy.html">Terms&Privacy</a>
+                </div></nav>
+        
+    </header>
+    <h1 style="text-align: center;">Body Composition Analyzer</h1>
+    <p style="text-align: center;">Click on different body parts to learn about their composition:</p>
+
+    <!-- Image with Image Map -->
+    <img id="body-image" src="human-body-composition-infographic-diagram-female-silhouette-percentage-proportions-muscle-tissue-fat-blood-organs-237215434.webp" alt="Human Body" usemap="#bodyMap">
+    
+    <!-- Image Map -->
+    <map name="bodyMap">
+        <!-- Example clickable areas -->
+        <area  title="head"  coords="276,155,52" shape="circle" data-info="Fat: 15%, Muscle: 10%, Bone Density: 1.8 g/cm³,Water: 75%">
+        <area title="chest"  coords="197,315,355,195" shape="rect" data-info="Fat: 25%
+        Muscle: 30%
+        Bone Density: 2.3 g/cm³
+        Water: 45%">
+        <area title="hands" href="" coords="193,316,171,457,194,481,219,317" shape="poly" data-info="Fat: 20%, Muscle: 25%, Bone Density: 1.9 g/cm³,Water: 55%">
+        <area  title="stomach" href="" coords="231,324,224,364,205,446,240,474,278,470,336,471,333,419,323,373,314,315" shape="poly" data-info="Fat: 35%
+        Muscle: 20%
+        Bone Density: 1.7 g/cm³
+        Water: 45%">
+        <area  title="tighs"coords="213,554,341,478" shape="rect" data-info="Fat: 20%, Muscle: 40%, Bone Density: 2 g/cm³, Water: 60%">
+        <area  title="calfs"  coords="221,652,329,558" shape="rect" data-info="Fat: 30%, Muscle: 35%, Bone Density: 2.5 g/cm³, Water: 55%">
+        <area  title="foot" coords="226,661,221,682,224,704,211,730,222,757,255,748,285,751,319,757,349,749,328,710,329,661,273,657" shape="poly" data-info="Fat: 25%, Muscle: 45%, Bone Density: 2.2 g/cm³, Water: 65%">
+        <!-- Add more areas as needed -->
+    </map>
+
+    <!-- Body Part Information Modal -->
+    <div id="myModal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <div id="composition-info">
+                <h2>Body Part Composition</h2>
+                <p>Click on a body part to view composition details.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Script to Show Body Part Information -->
+    <script>
+        var bodyPartInfo = document.getElementById("myModal");
+        var compositionInfo = document.getElementById("composition-info");
+        var span = document.getElementsByClassName("close")[0];
+
+        document.addEventListener("DOMContentLoaded", function() {
+            var areas = document.getElementsByTagName("area");
+            for (var i = 0; i < areas.length; i++) {
+                areas[i].addEventListener("click", function(e) {
+                    e.preventDefault();
+                    var info = this.getAttribute("data-info");
+                    compositionInfo.innerHTML = "<h2>Body Part Composition</h2><p>" + info + "</p>";
+                    bodyPartInfo.style.display = "block";
+                });
+            }
+        });
+
+        // Close the modal when the user clicks on <span> (x)
+        span.onclick = function() {
+            bodyPartInfo.style.display = "none";
+        }
+
+        // Close the modal when the user clicks anywhere outside of the modal
+        window.onclick = function(event) {
+            if (event.target == bodyPartInfo) {
+                bodyPartInfo.style.display = "none";
+            }
+        }
+    </script>
+</body>
+</html>

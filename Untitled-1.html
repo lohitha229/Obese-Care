@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fitness Trainers</title>
+    <style>
+       body {
+            font-family: "Roboto", sans-serif;
+            margin: 0;
+            padding: 0;
+            /* Gradient background */
+            background: linear-gradient(120deg, #d7e8ca, #fdfdfd);
+        }
+
+        header {
+            position: relative;
+            color: #ffffff;
+            /* Text color */
+            padding: 0px 0px;
+            /* Increase padding for more space */
+            text-align: center;
+        }
+
+
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            overflow: hidden;
+            background-color: #214203;
+            position: fixed;
+            top: 0;
+            width: 100%;
+            z-index: 1000;
+            /* Ensure nav is above other elements */
+        }
+
+        nav a {
+            float: left;
+            display: block;
+            color: #fff;
+            text-align: center;
+            padding: 14px 20px;
+            text-decoration: none;
+        }
+        nav a:hover{
+            background-color:#ff6a13;
+        }
+
+        .dropdown {
+            float: left;
+            overflow: hidden;
+        }
+
+        .dropdown .dropbtn {
+            font-size: 16px;
+            border: none;
+            outline: none;
+            color: rgb(255, 255, 255);
+            padding: 14px 16px;
+            background-color: inherit;
+            font-family: inherit;
+            margin: 0;
+        }
+        .dropdown:hover .dropbtn {
+            background-color:#ff6a13;
+        }
+
+        .dropdown-content {
+            cursor: pointer;
+            display: none;
+            position: fixed;
+            background-color: #e4ffd0;
+            min-width: 160px;
+            box-shadow: 0px 8px 16px 0px rgba(0, 0, 0, 0.2);
+            /* z-index: 1; */
+            /* Increase z-index value */
+        }
+
+        .dropdown-content a {
+            float: none;
+            color: black;
+            padding: 12px 16px;
+            text-decoration: none;
+            display: block;
+            text-align: left;
+        }
+
+        .dropdown-content a:hover {
+            background-color: #ff6a13;
+        }
+
+        .dropdown:hover .dropdown-content {
+            display: block;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Our Approach Section Styles */
+        .our-approach {
+    padding: 100px 0 50px; /* Adjusted padding */
+    margin-top: 80px; /* Added margin-top to push it down */
+}
+
+        .our-approach .approach-item {
+            margin-bottom: 20px;
+        }
+
+        .our-approach h3 {
+            margin: 10px 0;
+        }
+
+        /* Progress Bar Styles */
+        .progress {
+            width: 100%;
+            height: 20px;
+            background-color: #f0f0f0;
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+        .progress-bar {
+            height: 100%;
+            background-color: #4caf50;
+            text-align: right;
+            padding-right: 10px;
+            line-height: 20px;
+            color: white;
+            width: 0;
+            transition: width 1s ease-in-out;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <nav>
+            <div class="item-center">
+                <a href="Obese_Care.png"><img width="50" src="./Obese_Care.png" alt="Website Icon" /></a>
+                <a href="Home_page (1).htm">Home</a>
+                <a href="contact form.html">Contact
+                    Us</a>
+                <a href="about us.html">About Us</a>
+                <div class="dropdown">
+                    <button class="dropbtn">
+                        Overview
+                        <i class="fa fa-caret-down"></i>
+                    </button>
+                    <div class="dropdown-content">
+                        <a href="overview.html">All about Obesity</a>
+                        <a href="Symptoms.html">Symptoms</a>
+                        <a href="Causes.html">Causes</a>
+                        <a href="diagnosis.html">Diagnosis & tests</a>
+                        <a href="management.html">Managment & Treatment</a>
+                        <a href="prevention.html">Prevention</a>
+                    </div>
+                </div>
+                <div class="dropdown">
+                    <button class="dropbtn">
+                        Services
+                        <i class="fa fa-caret-down"></i>
+                    </button>
+                    <div class="dropdown-content">
+                        <a href="Plans.html">Treatment plans</a>
+                        <a href="recipies.htm">Recipes</a>
+                        <a href="Exercises.html">Exercises</a>
+                        <a href="Untitled-2.html">Body Composition</a>
+                        <a href="bmi page.html">BMI calculator</a>
+                        <a href="Testimonials.html">Testimonials</a>
+                        <a href="Medication.html">Medication</a>
+                    </div>
+                </div>
+                <div class="dropdown">
+                    <button class="dropbtn">
+                        More
+                        <i class="fa fa-caret-down"></i>
+                    </button>
+                    <div class="dropdown-content">
+                        <a href="services.html">Personal Plans</a>
+                        <a href="FAQ.html">FAQ</a>
+                        <a href="Untitled-1.html">Our Approach</a>
+                        <a href="terms&privacy.html">Terms&Privacy</a>
+                        </div>
+        </nav>
+    </header>
+    <section class="our-approach">
+        <div class="container">
+            <h2>Our Approach</h2>
+            <p style="font-size: large;" >At ObeseCare, we take a comprehensive approach to obesity management that focuses on personalized care, evidence-based practices, and holistic wellness. Our approach includes:</p>
+            <ul>
+                <li style="font-size: large;" >Comprehensive assessments to understand each individual's unique needs and challenges.</li>
+                <li style="font-size: large;" >Personalized care plans that integrate nutrition, exercise, behavior modification, and medical management.</li>
+                <li style="font-size: large;" >Ongoing support and guidance to help clients navigate their weight loss journey and overcome obstacles.</li>
+                <li style="font-size: large;" >Education and empowerment to promote sustainable lifestyle changes and long-term success.</li>
+            </ul>
+        </div>
+        <div class="container">
+            <div class="approach-item">
+                <h3>Nutrition</h3>
+                <div class="progress">
+                    <div class="progress-bar" data-width="70">70%</div>
+                </div>
+            </div>
+            <div class="approach-item">
+                <h3>Exercise</h3>
+                <div class="progress">
+                    <div class="progress-bar" data-width="80">80%</div>
+                </div>
+            </div>
+            <div class="approach-item">
+                <h3>Behavior Modification</h3>
+                <div class="progress">
+                    <div class="progress-bar" data-width="60">60%</div>
+                </div>
+            </div>
+            <div class="approach-item">
+                <h3>Medical Management</h3>
+                <div class="progress">
+                    <div class="progress-bar" data-width="75">75%</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <script>
+        // Function to animate progress bars when they come into view
+        function animateProgressBars() {
+            const progressBars = document.querySelectorAll('.progress-bar');
+            
+            progressBars.forEach(progressBar => {
+                const width = progressBar.getAttribute('data-width');
+                progressBar.style.width = width + '%';
+            });
+        }
+
+        // Intersection Observer to trigger animation
+        const observer = new IntersectionObserver(entries => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    animateProgressBars();
+                    observer.unobserve(entry.target);
+                }
+            });
+        });
+
+        // Observe each approach item
+        document.querySelectorAll('.approach-item').forEach(item => {
+            observer.observe(item);
+        });
+    </script>
+</body>
+</html>
